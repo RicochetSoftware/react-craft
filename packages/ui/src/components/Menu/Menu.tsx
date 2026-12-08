@@ -5,6 +5,7 @@ import { sxToStyle, type SxProps } from '../../system/sx';
 import { cx } from '../../utils';
 import { ListKindContext, usePopupThemeProps } from './context';
 import './Menu.css';
+import { useUiSound } from '../../theme/ThemeProvider';
 
 export type MenuCloseReason = 'escapeKeyDown' | 'backdropClick' | 'itemClick' | 'tabKeyDown' | (string & {});
 
@@ -75,12 +76,14 @@ export function Menu({
   children,
 }: MenuProps) {
   const portal = usePopupThemeProps('rc-menu-positioner');
+  const play = useUiSound();
   return (
     <BaseMenu.Root
       open={open}
       defaultOpen={defaultOpen}
       modal={modal}
       onOpenChange={(next, details) => {
+        if (next) play('igMainMenuOptionCheckBoxOn'); // ToggleDropDownMenu
         onOpenChange?.(next);
         if (!next) onClose?.(details?.event, REASONS[details?.reason as string] ?? (details?.reason as string));
       }}
@@ -153,6 +156,12 @@ export const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function
   ref,
 ) {
   const kind = React.useContext(ListKindContext);
+  const play = useUiSound();
+  // UIDropDownMenuButton_OnClick; Select items sound through the Select's onValueChange
+  const click = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!disabled) play('UChatScrollButton');
+    onClick?.(e);
+  };
   const cls = cx('rc-menu-item', dense && 'rc-menu-item--dense', kind === 'static' && 'rc-menu-item--static', className);
   const st = sxToStyle(sx, style);
   const body = (
@@ -180,7 +189,7 @@ export const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function
         disabled={disabled}
         label={label}
         closeOnClick={closeOnClick}
-        onClick={onClick}
+        onClick={click}
         className={cls}
         style={st}
         {...rest}
@@ -236,6 +245,7 @@ export const MenuCheckboxItem = React.forwardRef<HTMLDivElement, MenuCheckboxIte
   { checked, defaultChecked, onCheckedChange, disabled, dense, icon, secondary, closeOnClick, label, onClick, sx, className, style, children, ...rest },
   ref,
 ) {
+  const play = useUiSound();
   return (
     <BaseMenu.CheckboxItem
       ref={ref}
@@ -245,7 +255,10 @@ export const MenuCheckboxItem = React.forwardRef<HTMLDivElement, MenuCheckboxIte
       disabled={disabled}
       closeOnClick={closeOnClick}
       label={label}
-      onClick={onClick}
+      onClick={(e) => {
+        if (!disabled) play('UChatScrollButton'); // UIDropDownMenuButton_OnClick
+        onClick?.(e);
+      }}
       className={cx('rc-menu-item', dense && 'rc-menu-item--dense', className)}
       style={sxToStyle(sx, style)}
       {...rest}
@@ -281,6 +294,7 @@ export const MenuRadioItem = React.forwardRef<HTMLDivElement, MenuRadioItemProps
   { value, disabled, dense, icon, secondary, closeOnClick, label, onClick, sx, className, style, children, ...rest },
   ref,
 ) {
+  const play = useUiSound();
   return (
     <BaseMenu.RadioItem
       ref={ref}
@@ -288,7 +302,10 @@ export const MenuRadioItem = React.forwardRef<HTMLDivElement, MenuRadioItemProps
       disabled={disabled}
       closeOnClick={closeOnClick}
       label={label}
-      onClick={onClick}
+      onClick={(e) => {
+        if (!disabled) play('UChatScrollButton'); // UIDropDownMenuButton_OnClick
+        onClick?.(e);
+      }}
       className={cx('rc-menu-item', dense && 'rc-menu-item--dense', className)}
       style={sxToStyle(sx, style)}
       {...rest}

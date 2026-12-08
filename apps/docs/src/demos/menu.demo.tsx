@@ -1,7 +1,5 @@
 import * as React from 'react';
-import {
-  Button, Menu, MenuCheckboxItem, MenuDivider, MenuItem, MenuLabel, MenuList, MenuRadioGroup, MenuRadioItem, SubMenu, Typography, useTheme,
-} from '@react-craft/ui';
+import { Box, Button, Menu, MenuCheckboxItem, MenuDivider, MenuItem, MenuLabel, MenuList, MenuRadioGroup, MenuRadioItem, SubMenu, Typography, useTheme } from '@react-craft/ui';
 import type { Demo } from './registry';
 import { Section } from './Section';
 
@@ -15,7 +13,7 @@ function MenuDemo() {
   return (
     <>
       <Section title="Unit popup" note="Trigger API; check items, radio group, submenu, title rows">
-        <div style={{ height: 230 }}>
+        <Box sx={{ height: 230 }}>
           <Button ref={openRef} onClick={() => setOpen((o) => !o)}>
             Thrall
           </Button>
@@ -38,7 +36,7 @@ function MenuDemo() {
             </MenuItem>
             <MenuItem>Cancel</MenuItem>
           </Menu>
-        </div>
+        </Box>
       </Section>
       <Section title="MUI anchorEl API">
         <Button variant="outlined" onClick={(e) => setAnchor(e.currentTarget)}>

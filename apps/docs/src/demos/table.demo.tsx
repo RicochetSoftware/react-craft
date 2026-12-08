@@ -29,7 +29,7 @@ function TableDemo() {
   return (
     <>
       <Section title="Who list" note="WhoFrameColumnHeaderTemplate headers, UI-SortArrow, row highlight">
-        <TableContainer component={Paper} style={{ width: 560 }}>
+        <TableContainer component={Paper} sx={{ width: 560 }}>
           <Table size="small">
             <TableHead>
               <TableRow>
@@ -44,10 +44,10 @@ function TableDemo() {
             </TableHead>
             <TableBody>
               {rows.map((r) => (
-                <TableRow key={r.name} hover selected={selected === r.name} onClick={() => setSelected(r.name)} style={{ cursor: 'pointer' }}>
+                <TableRow key={r.name} hover selected={selected === r.name} onClick={() => setSelected(r.name)} sx={{ cursor: 'pointer' }}>
                   <TableCell>{r.name}</TableCell>
                   <TableCell align="right">{r.level}</TableCell>
-                  <TableCell style={{ color: `var(--rc-class-${r.cls})` }}>{r.cls[0].toUpperCase() + r.cls.slice(1)}</TableCell>
+                  <TableCell sx={{ color: `var(--rc-class-${r.cls})` }}>{r.cls[0].toUpperCase() + r.cls.slice(1)}</TableCell>
                   <TableCell>{r.zone}</TableCell>
                   <TableCell>{r.guild && `<${r.guild}>`}</TableCell>
                 </TableRow>
@@ -57,7 +57,7 @@ function TableDemo() {
         </TableContainer>
       </Section>
       <Section title="Plain, medium size">
-        <Table style={{ width: 360 }}>
+        <Table sx={{ width: 360 }}>
           <TableHead>
             <TableRow>
               <TableCell>Reputation</TableCell>

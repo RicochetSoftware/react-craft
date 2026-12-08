@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
-import { usePortalThemeProps, useTheme } from '../../theme/ThemeProvider';
+import { usePortalThemeProps, useTheme, useOpenSound } from '../../theme/ThemeProvider';
 import { sxToStyle, type SxProps } from '../../system/sx';
 import { cx } from '../../utils';
 import { PanelCloseButton } from '../Dialog/PanelCloseButton';
@@ -56,6 +56,9 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(function Dra
     backdropVariant === 'dark' && 'rc-bd--dark',
     className,
   );
+
+  // UI panels (CharacterFrame &c.) open and close with the character-sheet sounds
+  useOpenSound(variant !== 'permanent' && !!open, 'igCharacterInfoOpen', 'igCharacterInfoClose');
 
   if (variant !== 'temporary') {
     if (variant === 'persistent' && !open) return null;

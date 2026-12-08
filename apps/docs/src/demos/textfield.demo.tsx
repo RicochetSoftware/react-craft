@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { FormControl, IconButton, Input, InputAdornment, InputLabel, Stack, TextField, useTheme } from '@react-craft/ui';
+import { Box, FormControl, IconButton, Input, InputAdornment, InputLabel, Stack, TextField, useTheme } from '@react-craft/ui';
 import type { Demo } from './registry';
 import { Section } from './Section';
 
@@ -63,9 +63,9 @@ function TextFieldDemo() {
         />
       </Section>
       <Section title="Full width">
-        <div style={{ width: 360 }}>
+        <Box sx={{ width: 360 }}>
           <TextField label="Guild message of the day" fullWidth defaultValue="Raid tonight at 8: ICC 25" />
-        </div>
+        </Box>
       </Section>
     </>
   );

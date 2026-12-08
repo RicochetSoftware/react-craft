@@ -15,6 +15,12 @@
   user-select: none;
 }
 
+/* The value bubble floats above the thumb; reserve its height so it doesn't
+   run into whatever sits above the slider (a panel frame, a label). */
+.rc-slider--horizontal.rc-slider--value-label {
+  padding-top: calc(20 * var(--rc-px));
+}
+
 .rc-slider--small {
   --sl-h: 14;
   --sl-thumb: 26;
@@ -41,6 +47,12 @@
   position: relative;
   width: 100%;
   height: calc(var(--sl-h) * var(--rc-px));
+}
+/* The groove border (.rc-bd::after) sits at z 0 here: Base UI inlines z-index: 1
+   on the last-dragged thumb (to keep it above the other one), which would tie
+   with the backdrop's default z 1 and slip under the border. */
+.rc-slider__track::after {
+  z-index: 0;
 }
 
 /* Value fill inside the groove's insets (3 left/right, 6 top/bottom) */

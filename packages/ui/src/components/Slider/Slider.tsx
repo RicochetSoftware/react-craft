@@ -120,6 +120,7 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(function Sli
         `rc-slider--${orientation}`,
         `rc-slider--${size}`,
         markList.some((m) => m.label != null) && 'rc-slider--labelled-marks',
+        valueLabelDisplay !== 'off' && 'rc-slider--value-label',
         className,
       )}
       style={sxToStyle(sx, style)}

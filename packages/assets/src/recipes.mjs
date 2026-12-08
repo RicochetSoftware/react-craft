@@ -8,7 +8,12 @@
 //   backdrop  template[, child]              -> <key>.edge.png (9-slice) + <key>.bg.png
 //   strip     template, [left, mid, right]   -> one image + horizontal slice metrics
 //   texture   template, path                 -> the element's file, cropped to its texCoords
-//   file      path[, texCoords]              -> a file, optionally cropped
+//   file      path[, texCoords][, mirror]    -> a file, optionally cropped; `mirror`
+//                                              makes a seamless 2×2 mirrored tile
+//
+// Additive art (alphaMode="ADD", drawn with plus-lighter in CSS) is re-encoded so
+// its black is transparent: automatic for `texture` recipes, `additive: true` on
+// `file` recipes.
 //
 // `path` addresses an element inside a template:
 //   "NormalTexture"                  buttonTextures.NormalTexture (follows `inherits`)
@@ -42,6 +47,20 @@ export const RECIPES = {
   },
   'backdrop/menu': { kind: 'backdrop', template: 'UIDropDownListTemplate', child: '$parentMenuBackdrop' },
   'backdrop/menu-dialog': { kind: 'backdrop', template: 'UIDropDownListTemplate', child: '$parentBackdrop' },
+  // CharacterFrame's stone interior (inside the frame border of the bottom-left
+  // quarter): the fill behind panels, tab pages and drawers. Rows end at 172,
+  // where CharacterFrameTab's selected art starts (tab y 46 + 32 + 5 above the
+  // frame bottom), so the stone meets a selected tab exactly as in game; the
+  // CSS anchors it bottom-left with the matching x phase (see .rc-bd--dialog).
+  'panel/background': file('interface/paperdollinfoframe/ui-character-general-bottomleft', {
+    texCoords: { left: 22 / 256, right: 1, top: 0, bottom: 172 / 256 },
+  }),
+  // page background (CssBaseline): the stone-tablet book page, without its
+  // shaded top/left edges, mirrored into a seamless tile
+  'page/background': file('interface/itemtextframe/itemtext-stone-topleft', {
+    texCoords: { left: 4 / 256, right: 1, top: 24 / 256, bottom: 1 },
+    mirror: true,
+  }),
   'dialog/header': file('interface/dialogframe/ui-dialogbox-header'),
   'dialog/divider': file('interface/dialogframe/ui-dialogbox-divider'),
   // classic lacks it; CSS falls back to a near-black fill (see .rc-bd--dark)
@@ -88,9 +107,9 @@ export const RECIPES = {
   'button/plus-highlight': file('interface/buttons/ui-plusbutton-hilight'),
   ...fromPairs(['up', 'down', 'disabled'].map((s) => [`button/prev-${s}`, file(`interface/buttons/ui-spellbookicon-prevpage-${s}`)])),
   ...fromPairs(['up', 'down', 'disabled'].map((s) => [`button/next-${s}`, file(`interface/buttons/ui-spellbookicon-nextpage-${s}`)])),
-  'button/mouse-highlight': file('interface/buttons/ui-common-mousehilight'),
+  'button/mouse-highlight': file('interface/buttons/ui-common-mousehilight', { additive: true }),
   'button/listbox-highlight': file('interface/buttons/ui-listbox-highlight2', { optional: true }),
-  'button/quest-highlight': file('interface/questframe/ui-questtitlehighlight'),
+  'button/quest-highlight': file('interface/questframe/ui-questtitlehighlight', { additive: true }),
 
   // --- toggles ------------------------------------------------------------
   ...fromPairs(
@@ -132,17 +151,19 @@ export const RECIPES = {
   'bar/statusbar-border': file('interface/tooltips/ui-statusbar-border', { optional: true }),
   'bar/cast-border': file('interface/castingbar/ui-castingbar-border'),
   'bar/cast-border-small': file('interface/castingbar/ui-castingbar-border-small', { optional: true }),
-  'bar/cast-spark': file('interface/castingbar/ui-castingbar-spark'),
-  'bar/cast-flash': file('interface/castingbar/ui-castingbar-flash'),
+  'bar/cast-spark': file('interface/castingbar/ui-castingbar-spark', { additive: true }),
+  'bar/cast-flash': file('interface/castingbar/ui-castingbar-flash', { additive: true }),
 
   // --- slots & icons ------------------------------------------------------
   'slot/empty': file('interface/buttons/ui-emptyslot'),
   'slot/empty-white': file('interface/buttons/ui-emptyslot-white'),
   'slot/quickslot': file('interface/buttons/ui-quickslot2'),
+  // additive, but kept opaque: ItemSlot multiplies it with the quality colour,
+  // which needs the black to stay black
   'slot/action-border': file('interface/buttons/ui-actionbutton-border'),
   'slot/pushed': tex('ItemButtonTemplate', 'PushedTexture'),
-  'slot/highlight': file('interface/buttons/buttonhilight-square'),
-  'slot/checked': file('interface/buttons/checkbuttonhilight'),
+  'slot/highlight': file('interface/buttons/buttonhilight-square', { additive: true }),
+  'slot/checked': file('interface/buttons/checkbuttonhilight', { additive: true }),
   'slot/background': file('interface/buttons/ui-slot-background', { optional: true }),
   'icon/question': file('interface/icons/inv_misc_questionmark'),
 

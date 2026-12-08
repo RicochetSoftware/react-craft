@@ -83,14 +83,26 @@ export const LinearProgress = React.forwardRef<HTMLDivElement, LinearProgressPro
     >
       <div className="rc-lp__track">
         {buffer != null && !indeterminate && (
-          <div className={cx('rc-lp__bar', 'rc-lp__bar--buffer')} style={{ width: `${buffer}%` }} />
+          <div className="rc-lp__clip" style={{ width: `${buffer}%` }}>
+            <div className={cx('rc-lp__bar', 'rc-lp__bar--buffer')} />
+          </div>
         )}
-        <div
-          className={cx('rc-lp__bar', 'rc-lp__bar--value')}
-          style={indeterminate ? undefined : { width: `${pct}%` }}
-        />
-        {variant === 'cast' && !indeterminate && pct > 0 && pct < 100 && (
-          <div className="rc-lp__spark" style={{ left: `${pct}%` }} />
+        {indeterminate ? (
+          <div className={cx('rc-lp__bar', 'rc-lp__bar--value')} />
+        ) : (
+          // StatusBar:SetValue crops the texture rather than scaling it: the bar is
+          // always track-wide and this box uncovers `pct` of it
+          <div className="rc-lp__clip" style={{ width: `${pct}%` }}>
+            <div className={cx('rc-lp__bar', 'rc-lp__bar--value')} />
+          </div>
+        )}
+        {variant === 'cast' && !indeterminate && (
+          // the spark rides the right edge of a box that has the fill's width and
+          // transition and stays mounted, so the two always move together (also
+          // when a new cast resets); hidden at empty and full, like the game's
+          <div className="rc-lp__spark-anchor" style={{ width: `${pct}%` }}>
+            {pct > 0 && pct < 100 && <div className="rc-lp__spark" />}
+          </div>
         )}
       </div>
       <div className="rc-lp__frame" aria-hidden />

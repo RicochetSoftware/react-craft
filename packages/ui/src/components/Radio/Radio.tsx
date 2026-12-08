@@ -5,6 +5,7 @@ import { sxToStyle, type SxProps } from '../../system/sx';
 import { cx } from '../../utils';
 import { useFormControl } from '../FormControl/FormControl';
 import './Radio.css';
+import { useUiSound } from '../../theme/ThemeProvider';
 
 export interface RadioProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'color'> {
   /** Required inside a RadioGroup (FormControlLabel forwards its `value`). */
@@ -64,14 +65,16 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(func
   ref,
 ) {
   const fc = useFormControl();
+  const play = useUiSound();
   return (
     <BaseRadioGroup
       ref={ref}
       value={value}
       defaultValue={defaultValue}
-      onValueChange={(v, details) =>
-        onChange?.(details.event as unknown as React.ChangeEvent<HTMLInputElement>, v as string)
-      }
+      onValueChange={(v, details) => {
+        play('igMainMenuOptionCheckBoxOn');
+        onChange?.(details.event as unknown as React.ChangeEvent<HTMLInputElement>, v as string);
+      }}
       name={name}
       disabled={disabled ?? fc?.disabled}
       readOnly={readOnly}

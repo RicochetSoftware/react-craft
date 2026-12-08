@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Button, Stack, Step, StepLabel, Stepper, Typography } from '@react-craft/ui';
+import { Box, Button, Stack, Step, StepLabel, Stepper, Typography } from '@react-craft/ui';
 import type { Demo } from './registry';
 import { Section } from './Section';
 
@@ -29,14 +29,14 @@ function StepperDemo() {
         </Stack>
       </Section>
       <Section title="Alternative label">
-        <div style={{ width: 560 }}>
+        <Box sx={{ width: 560 }}>
           <Stepper activeStep={2} alternativeLabel>
             <Step><StepLabel>Character</StepLabel></Step>
             <Step><StepLabel>Race</StepLabel></Step>
             <Step><StepLabel error optional="Name taken">Name</StepLabel></Step>
             <Step><StepLabel>Enter World</StepLabel></Step>
           </Stepper>
-        </div>
+        </Box>
       </Section>
       <Section title="Vertical">
         <Stepper activeStep={1} orientation="vertical">

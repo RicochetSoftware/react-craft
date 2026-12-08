@@ -3,6 +3,7 @@ import { Collapsible } from '@base-ui/react/collapsible';
 import { sxToStyle, type SxProps } from '../../system/sx';
 import { cx } from '../../utils';
 import './Accordion.css';
+import { useUiSound } from '../../theme/ThemeProvider';
 
 /*
  * Quest-log headers (QuestLogTitleButtonTemplate, questlogframe.xml): a 16-unit
@@ -53,6 +54,7 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(functi
   const open = expanded ?? inner;
   const [summary, ...details] = React.Children.toArray(children);
   const ctx = React.useMemo(() => ({ expanded: open, disabled }), [open, disabled]);
+  const play = useUiSound();
 
   return (
     <Ctx.Provider value={ctx}>
@@ -61,6 +63,7 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(functi
         open={open}
         disabled={disabled}
         onOpenChange={(next, d) => {
+          play('igMainMenuOptionCheckBoxOn'); // OptionsListButtonToggle_OnClick (+/-)
           if (expanded === undefined) setInner(next);
           onChange?.(d.event as Event | undefined, next);
         }}

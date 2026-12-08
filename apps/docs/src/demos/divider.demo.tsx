@@ -6,7 +6,7 @@ function DividerDemo() {
   return (
     <>
       <Section title="Horizontal" note="UI-DialogBox-Divider, 3-sliced">
-        <Paper style={{ width: 360 }}>
+        <Paper sx={{ width: 360 }}>
           <Typography>Are you sure you want to abandon this quest?</Typography>
           <Divider />
           <Typography variant="body2">Collected items will be lost.</Typography>
@@ -15,7 +15,7 @@ function DividerDemo() {
         </Paper>
       </Section>
       <Section title="With text">
-        <Stack spacing={1} style={{ width: 420 }}>
+        <Stack spacing={1} sx={{ width: 420 }}>
           <Divider>Talents</Divider>
           <Divider textAlign="left">Left</Divider>
           <Divider textAlign="right" look="line">
@@ -24,7 +24,7 @@ function DividerDemo() {
         </Stack>
       </Section>
       <Section title="Vertical">
-        <Stack direction="row" alignItems="center" style={{ height: 30 }}>
+        <Stack direction="row" alignItems="center" sx={{ height: 30 }}>
           <Typography>Gold</Typography>
           <Divider orientation="vertical" flexItem />
           <Typography>Silver</Typography>

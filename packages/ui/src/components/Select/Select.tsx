@@ -6,6 +6,7 @@ import { ListKindContext, usePopupThemeProps } from '../Menu/context';
 import { menuSurfaceClass } from '../Menu/Menu';
 import '../Menu/Menu.css';
 import './Select.css';
+import { useUiSound } from '../../theme/ThemeProvider';
 
 /** MUI's SelectChangeEvent shape: read `event.target.value`. */
 export interface SelectChangeEvent<V = unknown> {
@@ -118,6 +119,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps<any>>(func
     return labelOf(v);
   };
 
+  const play = useUiSound();
   return (
     <BaseSelect.Root
       value={toBase(value) as any}
@@ -127,8 +129,12 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps<any>>(func
       disabled={disabled}
       required={required}
       open={open}
-      onOpenChange={(o) => (o ? onOpen?.() : onClose?.())}
+      onOpenChange={(o) => {
+        if (o) play('igMainMenuOptionCheckBoxOn'); // UIDropDownMenu arrow
+        return o ? onOpen?.() : onClose?.();
+      }}
       onValueChange={(v: unknown, details: { event?: Event }) => {
+        play('UChatScrollButton'); // UIDropDownMenuButton_OnClick
         const next = (v ?? empty) as any;
         onChange?.({ target: { value: next, name }, currentTarget: { value: next, name }, nativeEvent: details?.event });
       }}

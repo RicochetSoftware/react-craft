@@ -4,6 +4,7 @@ import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { sxToStyle, type SxProps } from '../../system/sx';
 import { cx } from '../../utils';
 import './ToggleButton.css';
+import { useUiSound } from '../../theme/ThemeProvider';
 
 interface GroupCtx {
   size?: 'small' | 'medium' | 'large';
@@ -36,6 +37,7 @@ export const ToggleButton = React.forwardRef<HTMLButtonElement, ToggleButtonProp
   ref,
 ) {
   const group = React.useContext(ToggleGroupContext);
+  const play = useUiSound();
   const sz = size ?? group?.size ?? 'medium';
   return (
     <Toggle
@@ -46,7 +48,10 @@ export const ToggleButton = React.forwardRef<HTMLButtonElement, ToggleButtonProp
       onPressedChange={
         group
           ? undefined
-          : (_p, details) => onChange?.(details.event as unknown as React.MouseEvent<HTMLElement>, value)
+          : (p, details) => {
+              play(p ? 'igMainMenuOptionCheckBoxOn' : 'igMainMenuOptionCheckBoxOff');
+              onChange?.(details.event as unknown as React.MouseEvent<HTMLElement>, value);
+            }
       }
       disabled={disabled ?? group?.disabled}
       className={cx(
@@ -102,6 +107,7 @@ export const ToggleButtonGroup = React.forwardRef<HTMLDivElement, ToggleButtonGr
   ref,
 ) {
   const ctx = React.useMemo(() => ({ size, disabled, fullWidth }), [size, disabled, fullWidth]);
+  const play = useUiSound();
   return (
     <ToggleGroupContext.Provider value={ctx}>
       <ToggleGroup
@@ -109,6 +115,7 @@ export const ToggleButtonGroup = React.forwardRef<HTMLDivElement, ToggleButtonGr
         value={value === null ? [] : toArray(value)}
         defaultValue={toArray(defaultValue)}
         onValueChange={(next, details) => {
+          play('igMainMenuOptionCheckBoxOn');
           const ev = details.event as unknown as React.MouseEvent<HTMLElement>;
           onChange?.(ev, exclusive ? (next[0] ?? null) : next);
         }}

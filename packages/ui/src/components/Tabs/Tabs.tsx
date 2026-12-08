@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import { sxToStyle, type SxProps } from '../../system/sx';
-import { useTheme } from '../../theme/ThemeProvider';
+import { useTheme, useUiSound } from '../../theme/ThemeProvider';
 import { cx } from '../../utils';
 import './Tabs.css';
 
@@ -40,12 +40,14 @@ export interface TabContextProps {
 export function TabContext({ value, defaultValue, onChange, orientation, className, style, sx, children }: TabContextProps) {
   const listeners = React.useRef(new Set<ChangeHandler>());
   const ctx = React.useMemo(() => ({ listeners }), []);
+  const play = useUiSound();
   return (
     <BaseTabs.Root
       value={value}
       defaultValue={defaultValue ?? (value === undefined ? 0 : undefined)}
       orientation={orientation}
       onValueChange={(v, details) => {
+        play('igCharacterInfoTab'); // CharacterFrameTab_OnClick
         onChange?.(details?.event, v);
         listeners.current.forEach((fn) => fn(details?.event, v));
       }}
@@ -134,6 +136,7 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
         className={cx(
           'rc-tabs',
           `rc-tabs--${art}`,
+          flipped && 'rc-tabs--flipped',
           variant === 'fullWidth' && 'rc-tabs--full',
           variant === 'scrollable' && 'rc-tabs--scrollable',
           centered && 'rc-tabs--centered',
@@ -153,7 +156,10 @@ export const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
       value={value}
       defaultValue={defaultValue ?? (value === undefined ? 0 : undefined)}
       orientation={orientation}
-      onValueChange={(v, details) => onChange?.(details?.event, v)}
+      onValueChange={(v, details) => {
+        theme.playSound('igCharacterInfoTab');
+        onChange?.(details?.event, v);
+      }}
       className="rc-tabs-root"
     >
       {list}

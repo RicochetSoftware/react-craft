@@ -4,6 +4,7 @@ import { sxToStyle, type SxProps } from '../../system/sx';
 import { cx } from '../../utils';
 import { useFormControl } from '../FormControl/FormControl';
 import './Switch.css';
+import { useUiSound } from '../../theme/ThemeProvider';
 
 export interface SwitchProps
   extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'onChange' | 'defaultChecked' | 'color'> {
@@ -53,6 +54,7 @@ export const Switch = React.forwardRef<HTMLSpanElement, SwitchProps>(function Sw
   ref,
 ) {
   const fc = useFormControl();
+  const play = useUiSound();
   const fill = POWER.has(color) ? `var(--rc-power-${color})` : color;
   return (
     <BaseSwitch.Root
@@ -66,9 +68,10 @@ export const Switch = React.forwardRef<HTMLSpanElement, SwitchProps>(function Sw
       value={value}
       id={id}
       inputRef={inputRef}
-      onCheckedChange={(next, details) =>
-        onChange?.(details.event as unknown as React.ChangeEvent<HTMLInputElement>, next)
-      }
+      onCheckedChange={(next, details) => {
+        play(next ? 'igMainMenuOptionCheckBoxOn' : 'igMainMenuOptionCheckBoxOff');
+        onChange?.(details.event as unknown as React.ChangeEvent<HTMLInputElement>, next);
+      }}
       className={cx('rc-switch', 'rc-focusable', `rc-switch--${size}`, className)}
       style={sxToStyle(sx, { ['--sw-fill' as string]: fill, ...style })}
       {...rest}

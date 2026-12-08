@@ -4,6 +4,7 @@ import { sxToStyle, type SxProps } from '../../system/sx';
 import { cx } from '../../utils';
 import { useFormControl } from '../FormControl/FormControl';
 import './Checkbox.css';
+import { useUiSound } from '../../theme/ThemeProvider';
 
 export interface CheckboxProps
   extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'onChange' | 'defaultChecked' | 'color'> {
@@ -53,6 +54,7 @@ export const Checkbox = React.forwardRef<HTMLSpanElement, CheckboxProps>(functio
   ref,
 ) {
   const fc = useFormControl();
+  const play = useUiSound();
   return (
     <BaseCheckbox.Root
       ref={ref}
@@ -66,9 +68,10 @@ export const Checkbox = React.forwardRef<HTMLSpanElement, CheckboxProps>(functio
       value={value}
       id={id}
       inputRef={inputRef}
-      onCheckedChange={(next, details) =>
-        onChange?.(details.event as unknown as React.ChangeEvent<HTMLInputElement>, next)
-      }
+      onCheckedChange={(next, details) => {
+        play(next ? 'igMainMenuOptionCheckBoxOn' : 'igMainMenuOptionCheckBoxOff');
+        onChange?.(details.event as unknown as React.ChangeEvent<HTMLInputElement>, next);
+      }}
       className={cx('rc-checkbox', 'rc-focusable', `rc-checkbox--${size}`, className)}
       style={sxToStyle(sx, style)}
       {...rest}

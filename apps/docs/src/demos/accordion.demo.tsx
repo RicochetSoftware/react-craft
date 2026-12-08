@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Accordion, AccordionActions, AccordionDetails, AccordionSummary, Button, Typography } from '@react-craft/ui';
+import { Accordion, AccordionActions, AccordionDetails, AccordionSummary, Box, Button, Typography } from '@react-craft/ui';
 import type { Demo } from './registry';
 import { Section } from './Section';
 
@@ -14,11 +14,11 @@ function AccordionDemo() {
   return (
     <>
       <Section title="Quest log" note="UI-PlusButton / UI-MinusButton, UI-QuestTitleHighlight on hover; controlled so one zone is open at a time">
-        <div style={{ width: 320 }}>
+        <Box sx={{ width: 320 }}>
           {ZONES.map((z) => (
             <Accordion key={z.zone} expanded={open === z.zone} onChange={(_, e) => setOpen(e ? z.zone : false)}>
               <AccordionSummary>{z.zone}</AccordionSummary>
-              <AccordionDetails style={{ display: 'grid', gap: 4, paddingTop: 0 }}>
+              <AccordionDetails sx={{ display: 'grid', gap: 0.5, pt: 0 }}>
                 {z.quests.map((q) => (
                   <Typography key={q} variant="body1" font="GameFontHighlight">
                     {q}
@@ -31,11 +31,11 @@ function AccordionDemo() {
             <AccordionSummary>Classic dungeons (disabled)</AccordionSummary>
             <AccordionDetails>-</AccordionDetails>
           </Accordion>
-        </div>
+        </Box>
       </Section>
 
       <Section title="Outlined" note='variant="outlined" wraps each item in an OptionsBox border'>
-        <div style={{ width: 380 }}>
+        <Box sx={{ width: 380 }}>
           <Accordion variant="outlined" defaultExpanded>
             <AccordionSummary>Talent loadout</AccordionSummary>
             <AccordionDetails>
@@ -54,7 +54,7 @@ function AccordionDemo() {
               <Typography variant="body2">Glyph of Mortal Strike, Glyph of Rending</Typography>
             </AccordionDetails>
           </Accordion>
-        </div>
+        </Box>
       </Section>
     </>
   );

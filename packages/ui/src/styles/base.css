@@ -117,8 +117,9 @@
     calc(var(--bd-il) * var(--rc-px));
   background-color: var(--bd-color);
   background-image: var(--bd-bg);
-  background-size: calc(var(--bd-tile) * var(--rc-px)) calc(var(--bd-tile) * var(--rc-px));
+  background-size: var(--bd-bg-size, calc(var(--bd-tile) * var(--rc-px)) calc(var(--bd-tile) * var(--rc-px)));
   background-repeat: repeat;
+  background-position: var(--bd-bg-pos, 0 0);
   pointer-events: none;
 }
 
@@ -150,9 +151,23 @@
   mask-size: calc(var(--bd-tile) * var(--rc-px));
 }
 
+/* Dialog-framed panels. In game they sit over the 3D world, where the 60%-black
+ * UI-DialogBox-Background reads as dark glass; on a page it would just show
+ * the page. So panels are filled with CharacterFrame's stone interior
+ * (panel/background), tiled at the game's 1 texel = 1 UI unit like every other
+ * texture, so its grain matches the stone of the selected tabs and other art
+ * drawn next to it. */
 .rc-bd--dialog {
   --bd-edge-img: var(--rc-backdrop-dialog-edge);
-  --bd-bg: var(--rc-backdrop-dialog-bg);
+  --bd-bg: var(--rc-panel-background, var(--rc-backdrop-dialog-bg));
+  --bd-bg-size: calc(var(--rc-panel-background-w, 32) * var(--rc-px)) calc(var(--rc-panel-background-h, 32) * var(--rc-px));
+  /* Anchored like CharacterFrame's art, so the stone meets a selected bottom tab
+     exactly as in game: its last row sits on the bottom border, and columns line
+     up with the tabs. In game the art is drawn at frame x 2 and the first tab at
+     x 11; here tabs start at the panel's x 11 too, so texture column c belongs at
+     panel x c + 2. The crop starts at column 22 (x 24) and this layer at the
+     inset (x 11), hence the 13-unit shift. */
+  --bd-bg-pos: calc(13 * var(--rc-px)) bottom;
   --bd-edge: var(--rc-backdrop-dialog-edge-size, 32);
   --bd-edge-src: var(--rc-backdrop-dialog-edge-src, 32);
   --bd-tile: var(--rc-backdrop-dialog-tile, 32);
@@ -168,6 +183,11 @@
    * is pixel-identical and also covers classic, which lacks the texture. */
   --bd-bg: none;
   --bd-color: rgb(0 0 0 / 0.87);
+}
+
+/* Without the stone texture, fall back to tiling the dialog background. */
+.rc-root:not([data-rc-ready]) .rc-bd--dialog::before {
+  background-size: calc(var(--bd-tile) * var(--rc-px));
 }
 
 .rc-bd--tooltip,

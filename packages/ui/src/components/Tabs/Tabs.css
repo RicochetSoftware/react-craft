@@ -113,8 +113,13 @@
 
 /* ---- bottom ---------------------------------------------------------- */
 .rc-tabs--bottom {
-  /* tuck the open tops under the frame's bottom edge */
-  margin-top: calc(-12 * var(--rc-px));
+  /* Character sheet geometry: the selected tab's art (drawn 5 above the tab)
+     starts where the panel's stone interior ends, i.e. on the top of the
+     frame's bottom border, so its stone flows into the panel and its flared
+     ears meet the border line. That interior edge is the dialog backdrop's
+     bottom inset (11), so the row starts inset - 5 = 6 units up; unselected
+     tabs (open-topped, first 2 rows empty) then hang just below the line. */
+  margin-top: calc((var(--rc-backdrop-dialog-inset-b, 11) - 5) * -1 * var(--rc-px));
   padding-left: calc(11 * var(--rc-px));
 }
 .rc-tab--bottom {
@@ -140,9 +145,30 @@
   transform: translateY(calc(-3 * var(--rc-px)));
 }
 
+/* UI-DialogBox-Border carries a soft inner shadow just inside its line (rows
+   17–20 of the bottom segment: 11–15 units from the edge). CharacterFrame's art
+   has none there, which is what lets the selected tab's stone flow into the
+   panel's. So a dialog panel with tabs hanging from it drops that strip along
+   the tabbed edge (corners keep theirs). */
+.rc-bd--dialog:has(+ .rc-tabs--bottom)::after,
+.rc-bd--dialog:has(+ :is(.rc-tab-context, div) > .rc-tabs--bottom)::after,
+.rc-tabs--flipped + .rc-bd--dialog::after,
+:has(> .rc-tabs--flipped) + .rc-bd--dialog::after {
+  --shadow-at: calc(100% - 11 * var(--rc-px)); /* bottom edge */
+  -webkit-mask: linear-gradient(#000 0 0), linear-gradient(#000 0 0) 50% var(--shadow-at) / calc(100% - 64 * var(--rc-px)) calc(4 * var(--rc-px)) no-repeat;
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) exclude, linear-gradient(#000 0 0) 50% var(--shadow-at) / calc(100% - 64 * var(--rc-px)) calc(4 * var(--rc-px)) no-repeat;
+}
+.rc-tabs--flipped + .rc-bd--dialog::after,
+:has(> .rc-tabs--flipped) + .rc-bd--dialog::after {
+  --shadow-at: calc(11 * var(--rc-px)); /* top edge */
+}
+
 /* ---- top ------------------------------------------------------------- */
 .rc-tabs--top {
-  margin-bottom: calc(-2 * var(--rc-px));
+  /* the open-bottomed outline art (drawn 3 below the tab) reaches down onto
+     the panel's top border line, 6–11 units into the dialog edge */
+  margin-bottom: calc(-6 * var(--rc-px));
   padding-left: calc(8 * var(--rc-px));
 }
 .rc-tab--top {
@@ -164,28 +190,50 @@
 .rc-tab--top[data-active]::before {
   border-image-source: var(--rc-tab-top-active);
 }
+/* OptionsFrameTabButtonTemplate HighlightTexture: LEFT/RIGHT ±10, y -4, native
+   32 high, so on the 24-high tab it is centred 4 below the middle: top 0. */
 .rc-tab--top::after {
-  top: calc(-4 * var(--rc-px));
-  height: calc(28 * var(--rc-px));
+  top: 0;
+  height: calc(32 * var(--rc-px));
 }
 
-/* classic: no OptionsFrame tabs, so flip the character tabs upside down */
+/* classic: no OptionsFrame tabs, so flip the character tabs upside down.
+   Mirror of the bottom geometry: the selected art sits 5 units further into
+   the panel so its stone ends on the inner edge of the top border (inset-t),
+   which puts the row inset-t - 5 units into the panel. */
+.rc-tabs--flipped {
+  margin-bottom: calc((var(--rc-backdrop-dialog-inset-t, 12) - 5) * -1 * var(--rc-px));
+}
+/* ...and mirror the panel's stone with them: the game pairs the selected tab's
+   top rows with the bottom rows of the frame's stone (see .rc-bd--dialog), so
+   flipping both keeps that same pairing along the top edge. */
+.rc-tabs--flipped + .rc-bd--dialog::before,
+:has(> .rc-tabs--flipped) + .rc-bd--dialog::before {
+  transform: scaleY(-1);
+}
 .rc-tab--flipped {
-  height: calc(28 * var(--rc-px));
+  height: calc(32 * var(--rc-px));
+  padding-top: 0;
 }
 .rc-tab--flipped::before {
   top: 0;
-  bottom: calc(-4 * var(--rc-px));
+  bottom: 0;
   transform: scaleY(-1);
   border-image-source: var(--rc-tab-bottom-inactive);
   border-image-slice: 0 20 fill;
 }
 .rc-tab--flipped[data-active]::before {
-  top: calc(-4 * var(--rc-px));
-  bottom: 0;
+  top: calc(5 * var(--rc-px));
+  bottom: calc(-5 * var(--rc-px));
   border-image-source: var(--rc-tab-bottom-active);
 }
+.rc-tab--flipped[data-active] .rc-tab__content {
+  transform: translateY(calc(3 * var(--rc-px)));
+}
+/* mirror of the bottom tab's highlight (top -2 on a 32-high tab) */
 .rc-tab--flipped::after {
+  top: calc(2 * var(--rc-px));
+  height: calc(32 * var(--rc-px));
   transform: scaleY(-1);
 }
 

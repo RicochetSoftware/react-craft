@@ -72,6 +72,55 @@ export function rotateCw(img) {
   return out;
 }
 
+/** Mirror horizontally and/or vertically. */
+export function flip(img, horizontal, vertical) {
+  const out = create(img.width, img.height);
+  for (let y = 0; y < img.height; y++) {
+    const sy = vertical ? img.height - 1 - y : y;
+    for (let x = 0; x < img.width; x++) {
+      const sx = horizontal ? img.width - 1 - x : x;
+      const s = (sy * img.width + sx) * 4;
+      out.data.set(img.data.subarray(s, s + 4), (y * img.width + x) * 4);
+    }
+  }
+  return out;
+}
+
+/**
+ * 2×2 mirrored tile (original, flipped right, flipped down, both): seamless when
+ * repeated, for art that was never meant to tile.
+ */
+export function mirrorTile(img) {
+  const out = create(img.width * 2, img.height * 2);
+  paste(out, img, 0, 0);
+  paste(out, flip(img, true, false), img.width, 0);
+  paste(out, flip(img, false, true), 0, img.height);
+  paste(out, flip(img, true, true), img.width, img.height);
+  return out;
+}
+
+/**
+ * Re-encode an additive (alphaMode="ADD") texture so its black carries no
+ * coverage: alpha scales with brightness and colour is scaled back up. Drawn
+ * with plus-lighter over an opaque backdrop the result is identical (the
+ * premultiplied colour is unchanged); over a transparent one (an isolated
+ * group, a panel without fill) the glow shows instead of a black box.
+ */
+export function additiveToAlpha(img) {
+  const out = create(img.width, img.height);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const m = Math.max(d[i], d[i + 1], d[i + 2]);
+    const a = (d[i + 3] * m) / 255;
+    if (a < 0.5 || m === 0) continue; // stays transparent black
+    out.data[i] = Math.min(255, Math.round((d[i] * 255) / m));
+    out.data[i + 1] = Math.min(255, Math.round((d[i + 1] * 255) / m));
+    out.data[i + 2] = Math.min(255, Math.round((d[i + 2] * 255) / m));
+    out.data[i + 3] = Math.round(a);
+  }
+  return out;
+}
+
 /** Python's round(): halves go to the even neighbour. */
 export function roundHalfEven(v) {
   const r = Math.round(v);

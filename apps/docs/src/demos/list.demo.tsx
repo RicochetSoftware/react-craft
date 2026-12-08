@@ -13,7 +13,7 @@ function ListDemo() {
   return (
     <>
       <Section title="Quest log" note="ListSubheader + ListItemButton with UI-QuestTitleHighlight">
-        <Paper style={{ width: 300, maxHeight: 260, overflow: 'auto' }}>
+        <Paper sx={{ width: 300, maxHeight: 260, overflow: 'auto' }}>
           <List dense disablePadding>
             {QUESTS.map((z) => (
               <React.Fragment key={z.zone}>
@@ -29,7 +29,7 @@ function ListDemo() {
         </Paper>
       </Section>
       <Section title="Friends list" note="avatars, two-line text, secondary action">
-        <Paper style={{ width: 320 }} variant="tooltip">
+        <Paper sx={{ width: 320 }} variant="tooltip">
           <List disablePadding>
             {[
               ['Arthas', 'Level 80 Death Knight - Icecrown', 'spell_shadow_deathcoil', 'deathknight'],
@@ -52,7 +52,7 @@ function ListDemo() {
         </Paper>
       </Section>
       <Section title="Plain items with icons">
-        <List style={{ width: 260 }}>
+        <List sx={{ width: 260 }}>
           {['Character', 'Spellbook', 'Talents'].map((t, i) => (
             <ListItem key={t} divider={i < 2}>
               <ListItemIcon>

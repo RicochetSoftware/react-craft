@@ -54,6 +54,7 @@ public/wow/
     theme.json        texture metrics + typography, read by <ThemeProvider>
     button/ backdrop/ tab/ ...   ~100 UI textures as PNG
     fonts/            frizqt__.ttf, arialn.ttf, morpheus.ttf, skurri.ttf
+    sound/            UI sounds (.wav) and the login-screen theme (menu-music.mp3)
     icons/            spell/item icons (~6k for 3.3.5a)
   classic/
     ...
@@ -70,6 +71,7 @@ public/wow/
 | `--era <classic\|wotlk>` | detected | Force the era. |
 | `--locale <code>` | `enUS` | Locale folder inside `Data/` (`enGB`, `deDE`, …). |
 | `--no-icons` | | Skip `Interface/Icons`. |
+| `--no-sound` | | Skip UI sounds and the menu music (~3.5 MB for 1.12, ~11 MB for 3.3.5a). |
 | `--dump <dir>` | | Also write the FrameXML index and raw XML/Lua (for contributors). |
 
 ## Setup
@@ -77,12 +79,13 @@ public/wow/
 Serve the output folder as static files: Vite and Next.js serve `public/` as-is. Wrap your app in `ThemeProvider` and import the stylesheet once:
 
 ```tsx
-import { ThemeProvider } from '@react-craft/ui';
+import { CssBaseline, ThemeProvider } from '@react-craft/ui';
 import '@react-craft/ui/styles.css';
 
 export function App() {
   return (
     <ThemeProvider era="wotlk" assetBase="/wow">
+      <CssBaseline />
       {/* your UI */}
     </ThemeProvider>
   );
@@ -95,6 +98,15 @@ export function App() {
 | `assetBase` | `"/wow"` | URL where the extractor output is served. |
 | `scale` | `1.25` | CSS pixels per WoW UI unit. Every size in the kit scales with it. |
 | `theme` | | A pre-loaded `theme.json` object, which skips the fetch (e.g. for SSR). |
+| `sfx` | `true` | Play the game's UI sound effects. |
+| `music` | `false` | Loop the era's login-screen theme (Wrath's or Vanilla's). |
+| `volume` | `0.5` | Master volume for effects and music, 0–1. |
+
+### Sound
+
+Components play the same UI sounds the game plays for the same action, looked up through the client's `SoundEntries.dbc`. Buttons play `igMainMenuOption`, checkboxes and switches play `igMainMenuOptionCheckBoxOn`/`Off`, tabs play `igCharacterInfoTab`, dialogs play `igMainMenuOpen`/`Close`, drawers play the character-sheet open and close, pagination plays the spellbook page turn, and menus and scroll buttons play `UChatScrollButton`. Override or silence a button's sound with `sound`, e.g. `<Button sound={false}>`, or play one yourself with `useUiSound()`. Browsers only allow audio after the visitor has interacted with the page, so music that starts enabled begins on the first click.
+
+Add `<CssBaseline />` inside the provider to give the page itself a WoW background: the stone-tablet texture, darkened (`dim`, default 0.6), or `background="none"` for flat black.
 
 Components render plain fallbacks until `theme.json` has loaded, so nothing jumps or breaks if the assets are missing.
 
@@ -279,7 +291,7 @@ The live docs app (`pnpm dev`) has a demo page for each component, and each exam
 
 | Group | Components |
 |---|---|
-| Layout | `Box`, `Stack`, `Container`, `Grid` |
+| Layout | `Box`, `Stack`, `Container`, `Grid`, `CssBaseline` (page background) |
 | Inputs | `Button`, `IconButton`, `ButtonGroup`, `Checkbox`, `Radio` / `RadioGroup`, `Switch`, `TextField` / `Input`, `Select` / `NativeSelect`, `Slider`, `ToggleButton` / `ToggleButtonGroup`, `Autocomplete`, `Rating`, `FormControl` / `FormControlLabel` / `FormLabel` / `FormHelperText` |
 | Data display | `Typography`, `Avatar` / `AvatarGroup`, `Badge`, `Chip`, `Divider`, `List` and its parts, `Table` and its parts with `TableSortLabel`, `Tooltip`, `Skeleton` |
 | Feedback | `Alert`, `Snackbar`, `Dialog` and its parts, `Backdrop`, `LinearProgress`, `CircularProgress` |

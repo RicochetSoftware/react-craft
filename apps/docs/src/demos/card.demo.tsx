@@ -7,7 +7,7 @@ function CardDemo() {
   return (
     <>
       <Section title="Cards" note="Card is a Paper; slots follow MUI">
-        <Card style={{ width: 280 }}>
+        <Card sx={{ width: 280 }}>
           <CardHeader
             avatar={<img src={t.icon('inv_sword_39')} alt="" width={36} height={36} style={{ boxShadow: '0 0 0 1px #000' }} />}
             title="Arms Warrior"
@@ -26,8 +26,8 @@ function CardDemo() {
           </CardActions>
         </Card>
 
-        <Card variant="tooltip" raised style={{ width: 240 }}>
-          <CardMedia image={t.texture('bar/endcap-dwarf')} height={90} style={{ backgroundSize: 'contain', backgroundColor: '#1a1610' }} />
+        <Card variant="tooltip" raised sx={{ width: 240 }}>
+          <CardMedia image={t.texture('bar/endcap-dwarf')} height={90} sx={{ backgroundSize: 'contain', backgroundColor: '#1a1610' }} />
           <CardContent>
             <Typography variant="subtitle1" gutterBottom>
               Tooltip card (raised)
@@ -36,14 +36,14 @@ function CardDemo() {
           </CardContent>
         </Card>
 
-        <Card variant="outlined" style={{ width: 220 }}>
+        <Card variant="outlined" sx={{ width: 220 }}>
           <CardHeader title="Outlined" subheader="OptionsBox border" />
           <CardContent>
             <Typography variant="body2">Thin silver edge, no fill.</Typography>
           </CardContent>
         </Card>
 
-        <Card variant="parchment" style={{ width: 240 }}>
+        <Card variant="parchment" sx={{ width: 240 }}>
           <CardContent>
             <Typography variant="questTitle" gutterBottom>
               The Lich King

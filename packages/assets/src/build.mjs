@@ -13,13 +13,14 @@ import path from 'node:path';
 import { ArchiveSet, findCi } from './mpq.mjs';
 import { indexFrameXml, isLayoutFile } from './framexml.mjs';
 import { RECIPES, FONTS } from './recipes.mjs';
-import { backdropNineSlice, create, cropTexCoords, decodeBlp, encodePng, paste } from './image.mjs';
+import { MENU_MUSIC, SOUNDS, readSoundEntries } from './sounds.mjs';
+import { additiveToAlpha, backdropNineSlice, create, cropTexCoords, decodeBlp, encodePng, mirrorTile, paste } from './image.mjs';
 
 export const ERAS = ['classic', 'wotlk'];
 
 const ARCHIVES = {
   classic: {
-    base: ['base.MPQ', 'interface.MPQ', 'fonts.MPQ', 'misc.MPQ', 'patch.MPQ', 'patch-2.MPQ'],
+    base: ['base.MPQ', 'interface.MPQ', 'fonts.MPQ', 'misc.MPQ', 'sound.MPQ', 'patch.MPQ', 'patch-2.MPQ'],
     locale: [],
   },
   wotlk: {
@@ -151,13 +152,16 @@ function recipeBuilder(archives, outDir) {
   return function build(key, r, idx) {
     switch (r.kind) {
       case 'file': {
-        const img = cropTexCoords(load(r.path), r.texCoords);
+        let img = cropTexCoords(load(r.path), r.texCoords);
+        if (r.mirror) img = mirrorTile(img);
+        if (r.additive) img = additiveToAlpha(img);
         return { url: save(img, key), w: img.width, h: img.height };
       }
       case 'texture': {
         const el = idx.element(r.template, r.path);
         if (!el.file) throw new Error(`${r.template} › ${r.path} has no file`);
-        const img = cropTexCoords(load(el.file), el.texCoords);
+        let img = cropTexCoords(load(el.file), el.texCoords);
+        if (el.alphaMode === 'ADD') img = additiveToAlpha(img);
         const meta = { url: save(img, key), w: img.width, h: img.height };
         if (el.size && Object.keys(el.size).length) meta.display = el.size;
         if (el.alphaMode) meta.blend = el.alphaMode.toLowerCase();
@@ -241,10 +245,11 @@ export function fontToken(f) {
  * @param {string} [o.era]    force 'classic' | 'wotlk' instead of detecting
  * @param {string} [o.locale] client locale folder, default enUS
  * @param {boolean} [o.icons] also convert Interface/Icons (~4.5k files), default true
+ * @param {boolean} [o.sounds] also copy UI sounds and the menu music, default true
  * @param {string} [o.dump]   also write framexml.json + raw FrameXML/Lua here (for contributors)
  * @param {(msg: string) => void} [o.log]
  */
-export async function build({ client, out, era, locale = 'enUS', icons = true, dump, log = console.log }) {
+export async function build({ client, out, era, locale = 'enUS', icons = true, sounds = true, dump, log = console.log }) {
   if (!fs.existsSync(client)) throw new BuildError(`Client folder not found: ${client}`);
   const data = dataDir(client);
   era ??= detectEra(data);
@@ -315,17 +320,45 @@ export async function build({ client, out, era, locale = 'enUS', icons = true, d
       }
     }
 
+    // 5. UI sounds (via SoundEntries.dbc) and the login-screen music
+    const soundMap = {};
+    let music;
+    if (sounds) {
+      const dbc = archives.read('dbfilesclient/soundentries.dbc');
+      const entries = dbc ? readSoundEntries(dbc) : new Map();
+      const soundOut = path.join(outDir, 'sound');
+      fs.mkdirSync(soundOut);
+      for (const name of SOUNDS) {
+        const urls = [];
+        (entries.get(name) ?? []).forEach((file, i) => {
+          const bytes = archives.read(file);
+          if (!bytes) return;
+          const rel = `sound/${name.toLowerCase()}-${i + 1}${path.posix.extname(file)}`;
+          fs.writeFileSync(path.join(outDir, rel), bytes);
+          urls.push(rel);
+        });
+        if (urls.length) soundMap[name] = urls;
+        else log(`  missing sound ${name}`);
+      }
+      const track = archives.read(MENU_MUSIC[era]);
+      if (track) {
+        music = { menu: 'sound/menu-music.mp3' };
+        fs.writeFileSync(path.join(outDir, music.menu), track);
+      } else log(`  missing music ${MENU_MUSIC[era]}`);
+    }
+
     const theme = {
       era,
       textures,
       typography,
       icons,
       fonts: fs.readdirSync(fontsOut).sort(),
+      ...(sounds && { sounds: soundMap, music }),
     };
     fs.writeFileSync(path.join(outDir, 'theme.json'), JSON.stringify(theme, null, 1));
 
     log(`wrote ${Object.keys(textures).length} textures, ${Object.keys(typography).length} font tokens` +
-      `${icons ? `, ${iconCount} icons` : ''} -> ${outDir}`);
+      `${icons ? `, ${iconCount} icons` : ''}${sounds ? `, ${Object.keys(soundMap).length} sounds${music ? ' + menu music' : ''}` : ''} -> ${outDir}`);
     for (const m of missing) log(`  missing ${m.key}${m.optional ? ' (optional)' : ''}: ${m.reason}`);
     return { era, outDir, theme, missing };
   } finally {

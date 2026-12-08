@@ -1,4 +1,4 @@
-import { Button, ItemSlot, ItemTooltip, Stack, Tooltip, Typography } from '@react-craft/ui';
+import { Box, Button, ItemSlot, ItemTooltip, Stack, Tooltip, Typography } from '@react-craft/ui';
 import type { Demo } from './registry';
 import { Section } from './Section';
 
@@ -38,11 +38,11 @@ function TooltipDemo() {
         </Tooltip>
       </Section>
       <Section title="Open (static)">
-        <div style={{ height: 120 }}>
+        <Box sx={{ height: 120 }}>
           <Tooltip open title="Always open" placement="bottom-start">
             <Typography>Anchor</Typography>
           </Tooltip>
-        </div>
+        </Box>
       </Section>
       <Section title="ItemTooltip inside Tooltip">
         <Tooltip

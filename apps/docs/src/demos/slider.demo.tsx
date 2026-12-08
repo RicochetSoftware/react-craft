@@ -13,8 +13,8 @@ function SliderDemo() {
       </Section>
       <Section title="With fill and value label">
         <Stack spacing={3} sx={{ width: 240 }}>
-          <Slider defaultValue={30} valueLabelDisplay="auto" aria-label="Field of view" style={{ width: '100%' }} />
-          <Slider defaultValue={[20, 60]} valueLabelDisplay="on" aria-label="Level range" min={1} max={80} style={{ width: '100%' }} />
+          <Slider defaultValue={30} valueLabelDisplay="auto" aria-label="Field of view" sx={{ width: '100%' }} />
+          <Slider defaultValue={[20, 60]} valueLabelDisplay="on" aria-label="Level range" min={1} max={80} sx={{ width: '100%' }} />
         </Stack>
       </Section>
       <Section title="Marks">
@@ -30,7 +30,7 @@ function SliderDemo() {
             { value: 1, label: '1.0' },
             { value: 1.15, label: '1.15' },
           ]}
-          style={{ width: 260 }}
+          sx={{ width: 260 }}
         />
         <Slider label="Spell detail" defaultValue={2} min={0} max={5} step={1} marks track={false} limits={['Low', 'High']} />
       </Section>

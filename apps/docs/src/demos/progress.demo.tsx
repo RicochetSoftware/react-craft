@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Button, CircularProgress, LinearProgress, Stack, Typography, useTheme } from '@react-craft/ui';
+import { Box, Button, CircularProgress, LinearProgress, Stack, Typography, useTheme } from '@react-craft/ui';
 import type { Demo } from './registry';
 import { Section } from './Section';
 
@@ -43,7 +43,7 @@ function ProgressDemo() {
   return (
     <>
       <Section title="Status bars" note="UI-StatusBar tinted with PowerBarColor; TooltipStatusBar border">
-        <Stack spacing={2} style={{ width: 240 }}>
+        <Stack spacing={2} sx={{ width: 240 }}>
           <LinearProgress variant="determinate" value={72} color="health" label="17824 / 24750" />
           <LinearProgress variant="determinate" value={45} color="mana" label="9000 / 20000" />
           <LinearProgress variant="determinate" value={30} color="rage" label="30 / 100" />
@@ -62,9 +62,9 @@ function ProgressDemo() {
       </Section>
 
       <Section title="Experience bar" note='variant="xp": MainMenuExpBar segments, valueBuffer = rested'>
-        <div style={{ width: 640 }}>
+        <Box sx={{ width: 640 }}>
           <LinearProgress variant="xp" value={38} valueBuffer={58} label="XP: 3,712 / 9,800" />
-        </div>
+        </Box>
       </Section>
 
       <Section title="Cooldown" note="CircularProgress determinate = action button cooldown swipe">

@@ -39,10 +39,13 @@ Run `pnpm typecheck` and `pnpm test` before calling work done. For visual change
 - `src/mpq.mjs` reads archives with StormLib compiled to WASM (`@wowserhq/stormjs`); later archives override earlier ones, zero-length files are deletions. `src/image.mjs` decodes BLP (`@wowserhq/format`) and does crop/paste/rotate/PNG. `src/framexml.mjs` indexes layout XML. `src/build.mjs` runs recipes and writes `theme.json`.
 - New texture → add a recipe in `src/recipes.mjs`, keyed by FrameXML template where possible (`kind`: `file`, `texture`, `strip`, `backdrop`; mark era-specific art `optional`, add `alts` for fallbacks), then rerun `pnpm assets` for **both** clients. Key `foo/bar` becomes CSS vars `--rc-foo-bar…`.
 - Supporting another client version means adding its archive load order to `ARCHIVES` and its detection to `detectEra` in `src/build.mjs`, plus an `Era` in `packages/ui/src/theme/types.ts`.
+- Sounds: `src/sounds.mjs` lists the PlaySound() names to extract and each era's menu music; names resolve to files through SoundEntries.dbc. Which component plays which sound is documented (with the FrameXML it mirrors) in `packages/ui/src/theme/sound.ts`; components call `useUiSound()` / `useOpenSound()` from `ThemeProvider`.
+- Additive (`alphaMode="ADD"`) textures are re-encoded so black is transparent (`additiveToAlpha`); mark `file` recipes drawn with plus-lighter `additive: true`, except art that CSS multiplies by a colour (slot/action-border).
 - Don't swap the BLP decoder for Pillow: Pillow mis-decodes DXT1/DXT5 blocks and drops the alpha of palettized BLP2 files.
 
 ## Docs app
 
+- The docs UI is built only from `@react-craft/ui` components (layout via `Box`/`Stack` + `sx`); there is no docs stylesheet. If the docs need a look the library can't express, add it to the library instead.
 - Demos live in `apps/docs/src/demos/<id>.demo.tsx` and default-export a `Demo` (see `registry.ts`). Wrap each example in `<Section title note>`.
 - Don't add a `code` prop to `Section` yourself: `apps/docs/demoSource.ts` (a Vite plugin) injects each example's source at build time for the Preview/Code toggle, plus imports, top-level constants and single-line `const` hooks the snippet uses. Keep hook declarations single-line so they get picked up.
 - Hash routing: `#demo=<id>&era=<era>&scale=1.25[&bare]`.

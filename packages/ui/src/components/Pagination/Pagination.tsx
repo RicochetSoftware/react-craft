@@ -2,6 +2,7 @@ import * as React from 'react';
 import { sxToStyle, type SxProps } from '../../system/sx';
 import { cx, useControlled } from '../../utils';
 import './Pagination.css';
+import { useUiSound } from '../../theme/ThemeProvider';
 
 export interface PaginationProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onChange'> {
   /** Number of pages. */
@@ -87,8 +88,10 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(functio
   ref,
 ) {
   const [page, setPage] = useControlled(pageProp, defaultPage);
+  const play = useUiSound();
   const go = (e: React.SyntheticEvent, p: number) => {
     if (disabled || p < 1 || p > count || p === page) return;
+    play('igAbiliityPageTurn'); // SpellBookPrevPage/NextPage
     setPage(p);
     onChange?.(e as React.ChangeEvent<unknown>, p);
   };

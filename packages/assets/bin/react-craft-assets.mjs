@@ -5,7 +5,7 @@ import { build, BuildError, ERAS } from '../src/build.mjs';
 
 const HELP = `Usage: react-craft-assets <wow-folder> [options]
 
-Extracts the UI textures, fonts and icons that @react-craft/ui needs from your
+Extracts the UI textures, fonts, icons and sounds that @react-craft/ui needs from your
 own World of Warcraft install (1.12 or 3.3.5a) and writes them where your app
 can serve them.
 
@@ -14,12 +14,13 @@ Options
       --era <era>      ${ERAS.join(' | ')} (default: detected from the client)
       --locale <code>  client locale folder (default: enUS)
       --no-icons       skip the ~4.5k spell/item icons
+      --no-sound       skip UI sounds and the menu music
       --dump <dir>     also write framexml.json and the raw FrameXML/Lua (contributors)
   -h, --help
 
 Then point <ThemeProvider assetBase="/wow"> at the served folder.`;
 
-const NOTICE = `Note: these files are Blizzard Entertainment's copyrighted artwork and fonts,
+const NOTICE = `Note: these files are Blizzard Entertainment's copyrighted artwork, fonts and audio,
 taken from your own client for your personal use. Don't redistribute them or
 commit them to a public repository.`;
 
@@ -33,6 +34,7 @@ try {
       locale: { type: 'string', default: 'enUS' },
       icons: { type: 'boolean', default: true },
       'no-icons': { type: 'boolean' },
+      'no-sound': { type: 'boolean' },
       dump: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
@@ -56,6 +58,7 @@ try {
     era: values.era,
     locale: values.locale,
     icons: values.icons && !values['no-icons'],
+    sounds: !values['no-sound'],
     dump: values.dump && path.resolve(values.dump),
     log: (m) => console.log(m),
   });

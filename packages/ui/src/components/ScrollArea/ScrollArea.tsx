@@ -3,6 +3,7 @@ import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area';
 import { sxToStyle, type SxProps } from '../../system/sx';
 import { cx, u } from '../../utils';
 import './ScrollArea.css';
+import { useUiSound } from '../../theme/ThemeProvider';
 
 export interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Height in WoW UI units (or any CSS length). */
@@ -28,6 +29,7 @@ export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(func
   ref,
 ) {
   const viewport = React.useRef<HTMLDivElement>(null);
+  const play = useUiSound();
   const scroll = (dir: 1 | -1) => {
     const el = viewport.current;
     if (!el) return;
@@ -36,6 +38,7 @@ export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(func
   // the buttons repeat while held, like WoW's
   const hold = React.useRef<ReturnType<typeof setInterval>>(undefined);
   const start = (dir: 1 | -1) => {
+    play('UChatScrollButton'); // UIPanelScrollUp/DownButton OnClick
     scroll(dir);
     clearInterval(hold.current);
     hold.current = setInterval(() => scroll(dir), 180);

@@ -157,3 +157,40 @@ test('recipes are well-formed', () => {
     }
   }
 });
+
+test('mirrorTile makes a seamless 2x2 tile', async () => {
+  const { mirrorTile } = await import('../src/image.mjs');
+  const img = numbered(2, 2); // [0 1] [2 3]
+  const t = mirrorTile(img);
+  assert.equal(t.width, 4);
+  assert.deepEqual([0, 1, 2, 3].map((x) => px(t, x, 0)), [0, 1, 1, 0]);
+  assert.deepEqual([0, 1, 2, 3].map((y) => px(t, 0, y)), [0, 2, 2, 0]);
+  assert.equal(px(t, 3, 3), 0);
+});
+
+test('additiveToAlpha keeps the additive result but drops black coverage', async () => {
+  const { additiveToAlpha } = await import('../src/image.mjs');
+  const img = create(2, 1);
+  img.data.set([0, 0, 0, 255, 100, 50, 0, 255]); // black, half-bright orange
+  const out = additiveToAlpha(img);
+  assert.deepEqual([...out.data.subarray(0, 4)], [0, 0, 0, 0]);
+  const [r, g, b, a] = out.data.subarray(4, 8);
+  // premultiplied colour (what plus-lighter adds) is unchanged
+  assert.ok(Math.abs((r * a) / 255 - 100) <= 1 && Math.abs((g * a) / 255 - 50) <= 1 && b === 0);
+});
+
+test('readSoundEntries maps PlaySound names to files', async () => {
+  const { readSoundEntries } = await import('../src/sounds.mjs');
+  // one 30-field record: Name at 2, File[0] at 3, DirectoryBase at 23
+  const strings = '\0uChatScrollButton.wav\0UChatScrollButton\0Sound\\Interface\0';
+  const off = (s) => strings.indexOf(s);
+  const rec = Buffer.alloc(120);
+  rec.writeUInt32LE(off('UChatScrollButton'), 2 * 4);
+  rec.writeUInt32LE(off('uChatScrollButton.wav'), 3 * 4);
+  rec.writeUInt32LE(off('Sound\\Interface'), 23 * 4);
+  const head = Buffer.alloc(20);
+  head.write('WDBC', 0, 'ascii');
+  head.writeUInt32LE(1, 4); head.writeUInt32LE(30, 8); head.writeUInt32LE(120, 12); head.writeUInt32LE(strings.length, 16);
+  const map = readSoundEntries(Buffer.concat([head, rec, Buffer.from(strings, 'utf8')]));
+  assert.deepEqual(map.get('UChatScrollButton'), ['sound/interface/uchatscrollbutton.wav']);
+});

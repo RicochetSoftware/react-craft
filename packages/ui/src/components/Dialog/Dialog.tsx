@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import { AlertDialog as BaseAlertDialog } from '@base-ui/react/alert-dialog';
-import { usePortalThemeProps, useTheme } from '../../theme/ThemeProvider';
+import { usePortalThemeProps, useTheme, useOpenSound } from '../../theme/ThemeProvider';
 import { sxToStyle, type SxProps } from '../../system/sx';
 import { cx } from '../../utils';
 import { PanelCloseButton } from './PanelCloseButton';
@@ -81,6 +81,7 @@ export const Dialog = React.forwardRef<HTMLDivElement, DialogProps>(function Dia
   const alert = role === 'alertdialog';
   const Parts = (alert ? BaseAlertDialog : BaseDialog) as typeof BaseDialog;
   const ctx = React.useMemo(() => ({ Parts }), [Parts]);
+  useOpenSound(open, 'igMainMenuOpen', 'igMainMenuClose'); // StaticPopup_OnShow / OnHide
 
   return (
     <DialogContext.Provider value={ctx}>

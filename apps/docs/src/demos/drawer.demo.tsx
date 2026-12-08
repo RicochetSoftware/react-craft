@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Button, Drawer, Stack, Typography, type DrawerAnchor } from '@react-craft/ui';
+import { Box, Button, Drawer, Stack, type DrawerAnchor, Typography } from '@react-craft/ui';
 import type { Demo } from './registry';
 import { Section } from './Section';
 
@@ -27,17 +27,17 @@ function DrawerDemo() {
       </Section>
 
       <Section title="Persistent & permanent" note="in-flow panels">
-        <Stack direction="row" spacing={2} style={{ height: 220, width: '100%' }}>
-          <Drawer variant="permanent" anchor="left" style={{ width: 200 }}>
+        <Stack direction="row" spacing={2} sx={{ height: 220, width: '100%' }}>
+          <Drawer variant="permanent" anchor="left" sx={{ width: 200 }}>
             <Typography variant="subtitle1">Permanent</Typography>
             <Typography variant="body2">Always visible.</Typography>
           </Drawer>
-          <div style={{ flex: 1 }}>
+          <Box sx={{ flex: 1 }}>
             <Button size="small" onClick={() => setPersistent((p) => !p)}>
               Toggle persistent
             </Button>
-          </div>
-          <Drawer variant="persistent" anchor="right" open={persistent} backdropVariant="dark" style={{ width: 200 }}>
+          </Box>
+          <Drawer variant="persistent" anchor="right" open={persistent} backdropVariant="dark" sx={{ width: 200 }}>
             <Typography variant="subtitle1">Persistent</Typography>
             <Typography variant="body2">Shown while open.</Typography>
           </Drawer>

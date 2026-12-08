@@ -1,4 +1,4 @@
-import { Button, Stack } from '@react-craft/ui';
+import { Box, Button, Stack } from '@react-craft/ui';
 import type { Demo } from './registry';
 import { Section } from './Section';
 
@@ -23,9 +23,9 @@ function ButtonDemo() {
         <Button glow>Glow</Button>
       </Section>
       <Section title="Full width">
-        <div style={{ width: 300 }}>
+        <Box sx={{ width: 300 }}>
           <Button fullWidth>Enter World</Button>
-        </div>
+        </Box>
       </Section>
     </>
   );

@@ -1,4 +1,5 @@
 export * from './Box/Box';
+export * from './CssBaseline/CssBaseline';
 export * from './Stack/Stack';
 export * from './Typography/Typography';
 export * from './Paper/Paper';

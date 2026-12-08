@@ -1,3 +1,4 @@
+import type { UiSound } from './sound';
 export type Era = 'classic' | 'wotlk';
 
 /** A plain texture or a strip/3-slice produced by packages/assets/build.py. */
@@ -44,6 +45,10 @@ export interface WowThemeData {
   typography: Record<string, FontToken>;
   icons: boolean;
   fonts: string[];
+  /** PlaySound() name -> files (one is picked at random per play) */
+  sounds?: Record<string, string[]>;
+  /** login-screen music */
+  music?: { menu?: string };
 }
 
 export interface RcTheme {
@@ -59,4 +64,6 @@ export interface RcTheme {
   texture(key: string): string | undefined;
   /** Absolute URL for an icon by its file name (e.g. "inv_sword_04"). */
   icon(name: string): string;
+  /** Play a UI sound by its PlaySound() name (no-op if effects are off or missing). */
+  playSound(name: UiSound): void;
 }

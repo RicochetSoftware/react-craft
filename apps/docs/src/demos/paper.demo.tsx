@@ -6,7 +6,7 @@ function PaperDemo() {
   return (
     <Section title="Backdrops" note="Edge + background straight from FrameXML <Backdrop> definitions">
       {(['dialog', 'dark', 'tooltip', 'box', 'parchment'] as const).map((v) => (
-        <Paper key={v} variant={v} style={{ width: 220, minHeight: 110 }}>
+        <Paper key={v} variant={v} sx={{ width: 220, minHeight: 110 }}>
           <Typography variant={v === 'parchment' ? 'questTitle' : 'subtitle1'} gutterBottom>
             {v}
           </Typography>

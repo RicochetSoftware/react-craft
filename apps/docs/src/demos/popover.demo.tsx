@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Button, Popover, Typography } from '@react-craft/ui';
+import { Box, Button, Popover, Typography } from '@react-craft/ui';
 import type { Demo } from './registry';
 import { Section } from './Section';
 
@@ -10,7 +10,7 @@ function PopoverDemo() {
   return (
     <>
       <Section title="Tooltip popover" note="Trigger API, GameTooltip backdrop (shown open)">
-        <div style={{ height: 130 }}>
+        <Box sx={{ height: 130 }}>
           <Button ref={ref} variant="outlined" onClick={() => setOpen((o) => !o)}>
             Hearthstone
           </Button>
@@ -20,7 +20,7 @@ function PopoverDemo() {
               Cooldown remaining: 23 min
             </Typography>
           </Popover>
-        </div>
+        </Box>
       </Section>
       <Section title="MUI anchorEl + dialog variant">
         <Button onClick={(e) => setAnchor(e.currentTarget)}>Open</Button>

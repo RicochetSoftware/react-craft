@@ -2,6 +2,8 @@ import * as React from 'react';
 import { sxToStyle, type SxProps } from '../../system/sx';
 import { cx } from '../../utils';
 import './IconButton.css';
+import { useUiSound } from '../../theme/ThemeProvider';
+import type { UiSound } from '../../theme/sound';
 
 export type IconButtonVariant =
   | 'default'
@@ -28,8 +30,26 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEl
   edge?: 'start' | 'end' | false;
   color?: string;
   href?: string;
+  /**
+   * Click sound: a UI sound name, or `false` for none. Defaults follow the stock
+   * buttons: plus/minus the options +/- (CheckBoxOn), prev/next a page turn,
+   * scroll arrows UChatScrollButton, `default` igMainMenuOption; `close` plays
+   * nothing itself (the panel it closes does).
+   */
+  sound?: UiSound | false;
   sx?: SxProps;
 }
+
+const DEFAULT_SOUND: Record<IconButtonVariant, UiSound | false> = {
+  default: 'igMainMenuOption',
+  close: false,
+  plus: 'igMainMenuOptionCheckBoxOn',
+  minus: 'igMainMenuOptionCheckBoxOn',
+  prev: 'igAbiliityPageTurn',
+  next: 'igAbiliityPageTurn',
+  scrollUp: 'UChatScrollButton',
+  scrollDown: 'UChatScrollButton',
+};
 
 /** Accessible names for the stock art variants when none is given. */
 const DEFAULT_LABEL: Partial<Record<IconButtonVariant, string>> = {
@@ -43,9 +63,15 @@ const DEFAULT_LABEL: Partial<Record<IconButtonVariant, string>> = {
 };
 
 export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  { variant = 'default', size = 'medium', edge: _edge, color, href, disabled, type, sx, className, style, children, ...rest },
+  { variant = 'default', size = 'medium', edge: _edge, color, href, disabled, type, sound, onClick, sx, className, style, children, ...rest },
   ref,
 ) {
+  const play = useUiSound();
+  const click = (e: React.MouseEvent<HTMLButtonElement & HTMLAnchorElement>) => {
+    const s = sound ?? DEFAULT_SOUND[variant];
+    if (!disabled && s) play(s);
+    onClick?.(e);
+  };
   const label = rest['aria-label'] ?? (children ? undefined : DEFAULT_LABEL[variant]);
   const common = {
     className: cx(
@@ -58,6 +84,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(f
     style: sxToStyle(sx, { color, ...style }),
     'data-disabled': disabled ? '' : undefined,
     'aria-label': label,
+    onClick: click,
   };
   if (href) {
     return (

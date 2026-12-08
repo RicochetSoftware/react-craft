@@ -14,7 +14,8 @@ describe('LinearProgress', () => {
 
   it('clamps the fill width and omits aria-valuenow when indeterminate', () => {
     const { container, rerender } = renderWithTheme(<LinearProgress variant="determinate" value={150} />);
-    expect((container.querySelector('.rc-lp__bar--value') as HTMLElement).style.width).toBe('100%');
+    // the bar texture is uncovered by its clip box, not stretched
+    expect((container.querySelector('.rc-lp__bar--value')!.parentElement as HTMLElement).style.width).toBe('100%');
     rerender(<LinearProgress />);
     expect(screen.getByRole('progressbar').hasAttribute('aria-valuenow')).toBe(false);
   });
@@ -36,7 +37,7 @@ describe('LinearProgress', () => {
 
   it('xp bar renders the rested buffer', () => {
     const { container } = renderWithTheme(<LinearProgress variant="xp" value={30} valueBuffer={60} />);
-    expect((container.querySelector('.rc-lp__bar--buffer') as HTMLElement).style.width).toBe('60%');
+    expect((container.querySelector('.rc-lp__bar--buffer')!.parentElement as HTMLElement).style.width).toBe('60%');
   });
 });
 

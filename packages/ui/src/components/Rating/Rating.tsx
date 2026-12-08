@@ -2,6 +2,7 @@ import * as React from 'react';
 import { sxToStyle, type SxProps } from '../../system/sx';
 import { cx } from '../../utils';
 import './Rating.css';
+import { useUiSound } from '../../theme/ThemeProvider';
 
 export interface RatingProps
   extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'onChange' | 'defaultValue'> {
@@ -53,10 +54,12 @@ export const Rating = React.forwardRef<HTMLSpanElement, RatingProps>(function Ra
   const [internal, setInternal] = React.useState<number | null>(defaultValue);
   const value = valueProp !== undefined ? valueProp : internal;
   const [hover, setHover] = React.useState<number | null>(null);
+  const play = useUiSound();
   const shown = hover ?? value ?? 0;
   const interactive = !readOnly && !disabled;
 
   const commit = (e: React.SyntheticEvent, v: number | null) => {
+    play('igMainMenuOptionCheckBoxOn');
     if (valueProp === undefined) setInternal(v);
     onChange?.(e, v);
   };

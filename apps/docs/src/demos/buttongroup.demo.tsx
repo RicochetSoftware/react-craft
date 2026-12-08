@@ -1,4 +1,4 @@
-import { Button, ButtonGroup } from '@react-craft/ui';
+import { Box, Button, ButtonGroup } from '@react-craft/ui';
 import type { Demo } from './registry';
 import { Section } from './Section';
 
@@ -25,12 +25,12 @@ function ButtonGroupDemo() {
         </ButtonGroup>
       </Section>
       <Section title="Full width / disabled">
-        <div style={{ width: 320 }}>
+        <Box sx={{ width: 320 }}>
           <ButtonGroup fullWidth disabled>
             <Button>Buy</Button>
             <Button>Sell</Button>
           </ButtonGroup>
-        </div>
+        </Box>
       </Section>
     </>
   );

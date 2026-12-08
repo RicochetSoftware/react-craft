@@ -17,7 +17,7 @@ function AlertDemo() {
     <>
       {(['standard', 'outlined', 'filled'] as const).map((variant) => (
         <Section key={variant} title={variant} note={{ standard: 'GameTooltip backdrop', outlined: 'OptionsBox border', filled: 'UI-DialogBox, like a StaticPopup' }[variant]}>
-          <Stack spacing={1} style={{ width: 460 }}>
+          <Stack spacing={1} sx={{ width: 460 }}>
             {SEVERITIES.map((s) => (
               <Alert key={s} severity={s} variant={variant}>
                 {TEXT[s]}
@@ -27,7 +27,7 @@ function AlertDemo() {
         </Section>
       ))}
       <Section title="Title, action, close">
-        <Stack spacing={1} style={{ width: 460 }}>
+        <Stack spacing={1} sx={{ width: 460 }}>
           <Alert severity="warning" variant="filled">
             <AlertTitle>Durability</AlertTitle>
             Your Shadowmourne will break soon. Visit a repair vendor.

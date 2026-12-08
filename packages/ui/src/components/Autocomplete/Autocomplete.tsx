@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Combobox } from '@base-ui/react/combobox';
 import { sxToStyle, type SxProps } from '../../system/sx';
 import { cx } from '../../utils';
-import { usePortalThemeProps, useTheme } from '../../theme/ThemeProvider';
+import { usePortalThemeProps, useTheme, useUiSound } from '../../theme/ThemeProvider';
 import { FormControl, FormHelperText } from '../FormControl/FormControl';
 import { InputLabel } from '../TextField/TextField';
 import '../TextField/TextField.css';
@@ -91,6 +91,7 @@ export function Autocomplete<T, Multiple extends boolean | undefined = false>({
     <Combobox.Input id={inputId} placeholder={placeholder} className="rc-input__field rc-autocomplete__input" />
   );
 
+  const play = useUiSound();
   return (
     <FormControl
       className={cx('rc-autocomplete', className)}
@@ -107,7 +108,10 @@ export function Autocomplete<T, Multiple extends boolean | undefined = false>({
         multiple={multiple as never}
         value={value as never}
         defaultValue={defaultValue as never}
-        onValueChange={(v: unknown, details: { event?: Event }) => onChange?.(details.event, v as never)}
+        onValueChange={(v: unknown, details: { event?: Event }) => {
+          play('UChatScrollButton');
+          onChange?.(details.event, v as never);
+        }}
         inputValue={inputValue}
         onInputValueChange={(v: string, details: { event?: Event }) => onInputChange?.(details.event, v)}
         open={open}

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Typography } from '@react-craft/ui';
+import { Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Typography } from '@react-craft/ui';
 import type { Demo } from './registry';
 import { Section } from './Section';
 
@@ -33,13 +33,13 @@ function DialogDemo() {
         <Dialog open={panel} onClose={(_, reason) => { setPanel(false); setLast(reason); }} showCloseButton maxWidth="xs">
           <DialogTitle>Game Menu</DialogTitle>
           <DialogContent>
-            <div style={{ display: 'grid', gap: 6, padding: '0 20px' }}>
+            <Box sx={{ display: 'grid', gap: 0.75, px: 2.5 }}>
               {['Help', 'Video', 'Sound', 'Interface', 'Key Bindings', 'Macros', 'Logout', 'Exit Game'].map((l) => (
                 <Button key={l} fullWidth onClick={() => setPanel(false)}>
                   {l}
                 </Button>
               ))}
-            </div>
+            </Box>
           </DialogContent>
           <DialogActions>
             <Button onClick={() => setPanel(false)}>Return to Game</Button>
