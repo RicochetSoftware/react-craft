@@ -1,0 +1,88 @@
+.rc-switch {
+  --sw-w: 40;
+  --sw-h: 17;
+  --sw-thumb: 32;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: calc(var(--sw-w) * var(--rc-px));
+  height: calc(var(--sw-h) * var(--rc-px));
+  margin: calc(4 * var(--rc-px)) calc(4 * var(--rc-px));
+  cursor: pointer;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rc-switch--small {
+  --sw-w: 32;
+  --sw-h: 14;
+  --sw-thumb: 26;
+}
+
+.rc-switch__track {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* The "on" fill sits inside the groove's insets, like a StatusBar */
+.rc-switch__fill {
+  position: absolute;
+  inset: calc(4 * var(--rc-px)) calc(3 * var(--rc-px));
+  background-color: var(--sw-fill);
+  background-image: var(--rc-bar-statusbar);
+  background-size: 100% 100%;
+  background-blend-mode: multiply;
+  opacity: 0;
+  transform: scaleX(0.2);
+  transform-origin: left center;
+  transition: opacity 120ms, transform 150ms ease;
+}
+
+.rc-switch[data-checked] .rc-switch__fill {
+  opacity: 0.95;
+  transform: scaleX(1);
+}
+
+/* UI-SliderBar-Button-Horizontal: the knob is painted in the middle of a 32x32 texture */
+.rc-switch__thumb {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--sw-thumb) * -0.5 * var(--rc-px) + 5 * var(--rc-px));
+  width: calc(var(--sw-thumb) * var(--rc-px));
+  height: calc(var(--sw-thumb) * var(--rc-px));
+  margin-top: calc(var(--sw-thumb) * -0.5 * var(--rc-px));
+  background: var(--rc-slider-thumb-horizontal) center / 100% 100% no-repeat;
+  transition: transform 150ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rc-switch__thumb[data-checked] {
+  transform: translateX(calc((var(--sw-w) - 10) * var(--rc-px)));
+}
+
+.rc-switch:hover:not([data-disabled]) .rc-switch__thumb,
+.rc-switch:focus-visible .rc-switch__thumb {
+  filter: brightness(1.35) drop-shadow(0 0 calc(3 * var(--rc-px)) rgb(255 209 0 / 0.7));
+}
+
+.rc-switch:focus-visible {
+  border-radius: calc(4 * var(--rc-px));
+}
+
+.rc-switch[data-disabled] {
+  cursor: default;
+  filter: grayscale(1) brightness(0.7);
+}
+
+.rc-root:not([data-rc-ready]) .rc-switch__thumb {
+  background: none;
+}
+.rc-root:not([data-rc-ready]) .rc-switch__thumb::before {
+  content: "";
+  position: absolute;
+  inset: 30% 42%;
+  border-radius: 2px;
+  background: linear-gradient(#ddd, #777);
+}

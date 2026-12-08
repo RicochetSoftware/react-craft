@@ -1,0 +1,178 @@
+.rc-lp {
+  --lp-color: var(--rc-power-health);
+  position: relative;
+  display: block;
+  width: 100%;
+  height: calc(var(--lp-h, 12) * var(--rc-px));
+}
+
+.rc-lp__track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: rgb(0 0 0 / 0.55);
+}
+
+/* Vertex-colored UI-StatusBar: color multiplied by the grey gradient texture */
+.rc-lp__bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background-color: var(--lp-color);
+  transition: width 0.2s linear;
+}
+.rc-lp__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--rc-bar-statusbar) 0 0 / 100% 100%;
+  mix-blend-mode: multiply;
+}
+/* the texture's midtones are ~55% grey; lift so tints stay as bright as in game */
+.rc-lp__bar--value {
+  filter: brightness(1.45);
+}
+.rc-lp__bar--buffer {
+  opacity: 0.45;
+}
+.rc-lp--xp .rc-lp__bar--buffer {
+  background-color: var(--rc-power-rested);
+  opacity: 0.7;
+}
+
+/* Tooltip status-bar border: 128x16, 5px edge, hollow middle */
+.rc-lp--status .rc-lp__frame {
+  position: absolute;
+  inset: calc(-4 * var(--rc-px));
+  border: calc(5 * var(--rc-px)) solid transparent;
+  border-image: var(--rc-bar-statusbar-border) 5 6 5 5 / calc(5 * var(--rc-px)) stretch;
+  pointer-events: none;
+}
+.rc-root:not([data-rc-ready]) .rc-lp--status .rc-lp__frame {
+  inset: calc(-1 * var(--rc-px));
+  border: calc(1 * var(--rc-px)) solid #777;
+}
+
+/* ---- indeterminate ---- */
+.rc-lp--indeterminate .rc-lp__bar--value {
+  width: 35%;
+  animation: rc-lp-indeterminate 1.6s ease-in-out infinite;
+}
+.rc-lp--query .rc-lp__bar--value {
+  animation-direction: reverse;
+}
+@keyframes rc-lp-indeterminate {
+  from { left: -35%; }
+  to { left: 100%; }
+}
+
+/* ---- label: TextStatusBarText ---- */
+.rc-lp__label {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10 * var(--rc-px));
+  line-height: 1;
+  color: var(--rc-color-highlight);
+  white-space: nowrap;
+  text-shadow:
+    calc(1 * var(--rc-px)) 0 0 #000,
+    calc(-1 * var(--rc-px)) 0 0 #000,
+    0 calc(1 * var(--rc-px)) 0 #000,
+    0 calc(-1 * var(--rc-px)) 0 #000;
+  pointer-events: none;
+}
+
+/*
+ * ---- cast: CastingBarFrameTemplate (castingbarframe.xml) ----
+ * bar 195x13; Border 256x64 anchored TOP at y=+28; Spark 32x32 at the fill
+ * edge (CENTER); Flash = Border geometry, alphaMode ADD.
+ * The border is stretched horizontally with a fill-only 3-slice so any bar
+ * width works (ends are 40 source px, drawn 1:1).
+ */
+.rc-lp--cast {
+  width: calc(195 * var(--rc-px));
+  height: calc(13 * var(--rc-px));
+  margin: calc(10 * var(--rc-px)) calc(8 * var(--rc-px));
+  max-width: calc(100% - 16 * var(--rc-px));
+}
+.rc-lp--cast .rc-lp__track {
+  background: rgb(0 0 0 / 0.5);
+}
+.rc-lp--cast .rc-lp__frame,
+.rc-lp__flash {
+  position: absolute;
+  top: calc(-28 * var(--rc-px));
+  left: calc(-30.5 * var(--rc-px));
+  right: calc(-30.5 * var(--rc-px));
+  height: calc(64 * var(--rc-px));
+  border: 0 solid transparent;
+  border-width: 0 calc(40 * var(--rc-px));
+  border-image-slice: 0 40 fill;
+  border-image-repeat: stretch;
+  pointer-events: none;
+  z-index: 1;
+}
+.rc-lp--cast .rc-lp__frame {
+  border-image-source: var(--rc-bar-cast-border);
+}
+.rc-root:not([data-rc-ready]) .rc-lp--cast .rc-lp__frame {
+  inset: calc(-2 * var(--rc-px));
+  height: auto;
+  border: calc(2 * var(--rc-px)) solid #888;
+}
+.rc-lp__flash {
+  border-image-source: var(--rc-bar-cast-flash);
+  mix-blend-mode: plus-lighter;
+  animation: rc-lp-flash 0.6s ease-out forwards;
+}
+@keyframes rc-lp-flash {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.rc-lp__spark {
+  position: absolute;
+  top: calc(-9.5 * var(--rc-px));
+  width: calc(32 * var(--rc-px));
+  height: calc(32 * var(--rc-px));
+  margin-left: calc(-16 * var(--rc-px));
+  background: var(--rc-bar-cast-spark) center / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+}
+.rc-lp--cast .rc-lp__track {
+  overflow: visible;
+}
+.rc-lp--cast .rc-lp__bar--value {
+  overflow: hidden;
+}
+.rc-lp--cast .rc-lp__label {
+  font-size: calc(12 * var(--rc-px));
+  z-index: 3;
+  text-shadow: calc(1 * var(--rc-px)) calc(1 * var(--rc-px)) 0 #000;
+}
+
+/*
+ * ---- xp: MainMenuExpBar ----
+ * UI-MainMenuBar-Dwarf rows (texCoords 0.793–0.832) = 256x10 frame segment,
+ * repeated 4x across the 1024-wide bar in game; tiled here.
+ */
+.rc-lp--xp {
+  --lp-h: 11;
+}
+.rc-lp--xp .rc-lp__track {
+  inset: calc(1 * var(--rc-px)) 0;
+  background: rgb(0 0 0 / 0.6);
+}
+.rc-lp--xp .rc-lp__frame {
+  position: absolute;
+  inset: 0;
+  background: var(--rc-bar-xp-frame) 0 0 / auto 100% repeat-x;
+  pointer-events: none;
+  z-index: 1;
+}
+.rc-root:not([data-rc-ready]) .rc-lp--xp .rc-lp__frame {
+  border: calc(1 * var(--rc-px)) solid #555;
+}

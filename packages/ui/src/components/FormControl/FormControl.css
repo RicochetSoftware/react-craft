@@ -1,0 +1,66 @@
+.rc-formcontrol {
+  display: inline-flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  vertical-align: top;
+  gap: calc(3 * var(--rc-px));
+}
+
+.rc-formcontrol--margin-dense { margin: calc(4 * var(--rc-px)) 0 calc(2 * var(--rc-px)); }
+.rc-formcontrol--margin-normal { margin: calc(8 * var(--rc-px)) 0 calc(4 * var(--rc-px)); }
+.rc-formcontrol--full { display: flex; width: 100%; }
+
+.rc-formlabel {
+  display: block;
+  color: var(--rc-color-normal);
+  font-size: calc(12 * var(--rc-px));
+}
+.rc-formlabel--error { color: var(--rc-color-red); }
+.rc-formlabel--disabled { color: var(--rc-color-gray); }
+.rc-formlabel__asterisk { color: var(--rc-color-red); }
+
+/* small grey/red line under a field, GameFontHighlightSmall-ish */
+.rc-helpertext {
+  margin: 0;
+  padding-left: calc(2 * var(--rc-px));
+  font-size: calc(10 * var(--rc-px));
+  color: rgb(190 190 190);
+}
+.rc-helpertext--error { color: var(--rc-color-red); }
+.rc-helpertext--disabled { color: var(--rc-color-gray); }
+
+.rc-formgroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: calc(2 * var(--rc-px));
+}
+.rc-formgroup--row {
+  flex-direction: row;
+  column-gap: calc(14 * var(--rc-px));
+}
+
+/* FormControlLabel */
+.rc-fcl {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(2 * var(--rc-px));
+  cursor: pointer;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+}
+.rc-fcl--start { flex-direction: row-reverse; }
+.rc-fcl--top { flex-direction: column-reverse; gap: calc(1 * var(--rc-px)); }
+.rc-fcl--bottom { flex-direction: column; gap: calc(1 * var(--rc-px)); }
+.rc-fcl--disabled { cursor: default; }
+
+.rc-fcl__label {
+  color: var(--rc-color-normal);
+  font-size: calc(12 * var(--rc-px));
+  user-select: none;
+}

@@ -1,0 +1,110 @@
+.rc-cp {
+  --cp-color: var(--rc-color-normal);
+  position: relative;
+  display: inline-block;
+  flex: none;
+  overflow: hidden;
+  vertical-align: middle;
+}
+.rc-cp--circle {
+  border-radius: 50%;
+}
+.rc-cp--square {
+  border-radius: calc(2 * var(--rc-px));
+}
+
+/* No children: a dark well with a thin gold ring, like a minimap button */
+.rc-cp--empty {
+  background: radial-gradient(circle, rgb(40 30 10) 0 55%, rgb(10 8 4) 70%);
+  box-shadow:
+    inset 0 0 0 calc(var(--cp-t) * 0.5 * var(--rc-px)) rgb(255 209 0 / 0.25),
+    0 0 0 calc(1 * var(--rc-px)) rgb(0 0 0 / 0.8);
+}
+.rc-cp--indeterminate.rc-cp--empty {
+  background: transparent;
+  box-shadow: inset 0 0 0 calc(var(--cp-t) * var(--rc-px)) rgb(0 0 0 / 0.35);
+}
+
+.rc-cp__content {
+  position: absolute;
+  inset: 0;
+}
+.rc-cp__content > :is(img, svg, span, div) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Cooldown model: remaining time darkened, sweeping clockwise from 12 o'clock */
+.rc-cp__swipe {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg, transparent 0 var(--cp-p), rgb(0 0 0 / 0.72) var(--cp-p) 100%);
+}
+.rc-cp--empty .rc-cp__swipe {
+  background: conic-gradient(from 0deg, var(--cp-color) 0 var(--cp-p), transparent var(--cp-p) 100%);
+  opacity: 0.85;
+  -webkit-mask: radial-gradient(circle, transparent 0 calc(50% - var(--cp-t) * var(--rc-px) - 1px), #000 calc(50% - var(--cp-t) * var(--rc-px)));
+  mask: radial-gradient(circle, transparent 0 calc(50% - var(--cp-t) * var(--rc-px) - 1px), #000 calc(50% - var(--cp-t) * var(--rc-px)));
+}
+
+/* Bright line along the sweep edge */
+.rc-cp__edge {
+  position: absolute;
+  left: 50%;
+  top: -20%;
+  width: calc(1.5 * var(--rc-px));
+  height: 70%;
+  margin-left: calc(-0.75 * var(--rc-px));
+  transform-origin: 50% 100%;
+  transform: rotate(var(--cp-deg));
+  background: linear-gradient(to top, transparent, rgb(255 240 190 / 0.9) 40%, rgb(255 240 190 / 0.9));
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+}
+.rc-cp--empty .rc-cp__edge {
+  display: none;
+}
+
+.rc-cp__spinner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 55%, var(--cp-color) 100%);
+  -webkit-mask: radial-gradient(circle, transparent 0 calc(50% - var(--cp-t) * var(--rc-px) - 1px), #000 calc(50% - var(--cp-t) * var(--rc-px)));
+  mask: radial-gradient(circle, transparent 0 calc(50% - var(--cp-t) * var(--rc-px) - 1px), #000 calc(50% - var(--cp-t) * var(--rc-px)));
+  animation: rc-cp-spin 0.9s linear infinite;
+  filter: drop-shadow(0 0 calc(2 * var(--rc-px)) rgb(255 200 40 / 0.8));
+}
+.rc-cp--square .rc-cp__spinner {
+  border-radius: 0;
+  -webkit-mask: none;
+  mask: none;
+  background: conic-gradient(from 0deg, rgb(0 0 0 / 0.65) 0 50%, transparent 50%);
+  filter: none;
+}
+@keyframes rc-cp-spin {
+  to { transform: rotate(1turn); }
+}
+
+/* OmniCC-style countdown: NumberFontNormal (Arial Narrow, outlined) */
+.rc-cp__label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--rc-font-number);
+  font-size: calc(var(--cp-label, 14) * var(--rc-px));
+  color: var(--rc-color-yellow);
+  text-shadow:
+    calc(1 * var(--rc-px)) 0 0 #000,
+    calc(-1 * var(--rc-px)) 0 0 #000,
+    0 calc(1 * var(--rc-px)) 0 #000,
+    0 calc(-1 * var(--rc-px)) 0 #000;
+  pointer-events: none;
+}
+.rc-cp--empty .rc-cp__label {
+  color: var(--rc-color-highlight);
+  font-size: calc(11 * var(--rc-px));
+}

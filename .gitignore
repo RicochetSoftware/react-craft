@@ -1,0 +1,6 @@
+node_modules
+dist
+.cache
+# Extracted Blizzard assets: generated locally from your own client, never committed
+apps/docs/public/wow
+*.tsbuildinfo

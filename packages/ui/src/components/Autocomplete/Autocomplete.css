@@ -1,0 +1,202 @@
+.rc-autocomplete__group {
+  min-width: calc(170 * var(--rc-px));
+  padding-right: calc(3 * var(--rc-px));
+}
+
+.rc-autocomplete__group--multiple {
+  height: auto;
+  min-height: calc(var(--in-h) * var(--rc-px));
+  padding-top: calc(2 * var(--rc-px));
+  padding-bottom: calc(2 * var(--rc-px));
+}
+
+/* UIDropDownMenu button: UI-ChatIcon-ScrollDown-Up/Down + MouseHilight */
+.rc-autocomplete__trigger {
+  position: relative;
+  flex: none;
+  width: calc(22 * var(--rc-px));
+  height: calc(22 * var(--rc-px));
+  margin-right: calc(-6 * var(--rc-px));
+  padding: 0;
+  border: 0;
+  background: var(--rc-dropdown-arrow-up) center / 100% 100% no-repeat;
+  cursor: pointer;
+}
+.rc-autocomplete__trigger:active,
+.rc-autocomplete__trigger[data-popup-open] {
+  background-image: var(--rc-dropdown-arrow-down);
+}
+.rc-autocomplete__trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--rc-button-mouse-highlight) center / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+}
+.rc-autocomplete__trigger:hover::after {
+  opacity: 1;
+}
+.rc-autocomplete__trigger[data-disabled] {
+  background-image: var(--rc-dropdown-arrow-disabled);
+  cursor: default;
+}
+
+.rc-autocomplete__clear {
+  flex: none;
+  padding: 0 calc(2 * var(--rc-px));
+  border: 0;
+  background: none;
+  color: rgb(180 180 180);
+  font: inherit;
+  font-size: calc(16 * var(--rc-px));
+  line-height: 1;
+  cursor: pointer;
+}
+.rc-autocomplete__clear:hover {
+  color: var(--rc-color-red);
+}
+
+.rc-autocomplete__chips {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(2 * var(--rc-px));
+  min-width: 0;
+}
+.rc-autocomplete__chips .rc-autocomplete__input {
+  flex: 1 1 calc(40 * var(--rc-px));
+  min-width: calc(40 * var(--rc-px));
+  height: calc(14 * var(--rc-px));
+}
+
+/* a chip is a small tooltip-edged tag */
+.rc-autocomplete__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(2 * var(--rc-px));
+  height: calc(14 * var(--rc-px));
+  padding: 0 calc(2 * var(--rc-px)) 0 calc(5 * var(--rc-px));
+  border-radius: calc(2 * var(--rc-px));
+  background: rgb(255 209 0 / 0.14);
+  box-shadow: inset 0 0 0 calc(1 * var(--rc-px)) rgb(255 209 0 / 0.45);
+  color: var(--rc-color-normal);
+  font-family: var(--rc-font-body);
+  font-size: calc(10 * var(--rc-px));
+  white-space: nowrap;
+}
+.rc-autocomplete__chip[data-highlighted] {
+  background: rgb(255 209 0 / 0.3);
+}
+.rc-autocomplete__chip-remove {
+  padding: 0 calc(2 * var(--rc-px));
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: calc(12 * var(--rc-px));
+  line-height: 1;
+  cursor: pointer;
+}
+.rc-autocomplete__chip-remove:hover {
+  color: var(--rc-color-red);
+}
+
+/* ---- popup: DropDownList (MenuBackdrop = tooltip backdrop, tinted) ---- */
+.rc-autocomplete__positioner {
+  z-index: 1000;
+  outline: none;
+}
+
+.rc-autocomplete__popup {
+  min-width: var(--anchor-width);
+  max-width: var(--available-width);
+  padding: calc(9 * var(--rc-px)) calc(8 * var(--rc-px));
+  outline: none;
+  filter: drop-shadow(0 calc(2 * var(--rc-px)) calc(5 * var(--rc-px)) rgb(0 0 0 / 0.6));
+  transform-origin: var(--transform-origin);
+  transition: opacity 90ms, transform 90ms;
+}
+.rc-autocomplete__popup[data-starting-style],
+.rc-autocomplete__popup[data-ending-style] {
+  opacity: 0;
+  transform: scaleY(0.96);
+}
+
+.rc-autocomplete__list {
+  position: relative;
+  z-index: 2;
+  max-height: min(calc(240 * var(--rc-px)), var(--available-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 209 0 / 0.5) transparent;
+}
+.rc-autocomplete__list:empty {
+  display: none;
+}
+
+/* UIDropDownMenuButtonTemplate: 16 tall rows, GameFontHighlightSmallLeft */
+.rc-autocomplete__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--rc-px));
+  min-height: calc(16 * var(--rc-px));
+  padding: calc(1 * var(--rc-px)) calc(6 * var(--rc-px)) calc(1 * var(--rc-px)) calc(2 * var(--rc-px));
+  color: var(--rc-color-highlight);
+  font-size: calc(10 * var(--rc-px));
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+.rc-autocomplete__option::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--rc-button-quest-highlight) center / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  pointer-events: none;
+}
+.rc-autocomplete__option[data-highlighted]::before {
+  opacity: 1;
+}
+.rc-autocomplete__option[data-selected] {
+  color: var(--rc-color-normal);
+}
+.rc-autocomplete__option[data-disabled] {
+  color: var(--rc-color-gray);
+  cursor: default;
+}
+
+/* UI-CheckBox-Check in a 16 slot, kept even when unselected so labels align */
+.rc-autocomplete__check {
+  flex: none;
+  width: calc(16 * var(--rc-px));
+  height: calc(16 * var(--rc-px));
+  background: var(--rc-checkbox-check) center / 100% 100% no-repeat;
+}
+.rc-autocomplete__option:not([data-selected]) .rc-autocomplete__check {
+  visibility: hidden;
+}
+
+.rc-autocomplete__label {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rc-autocomplete__empty {
+  position: relative;
+  z-index: 2;
+  padding: calc(2 * var(--rc-px)) calc(4 * var(--rc-px));
+  color: var(--rc-color-gray);
+  font-size: calc(10 * var(--rc-px));
+}
+.rc-autocomplete__empty:empty {
+  display: none;
+}

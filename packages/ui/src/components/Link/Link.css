@@ -1,0 +1,17 @@
+.rc-link {
+  color: var(--rc-link-color, var(--rc-color-normal));
+  text-decoration: none;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+  border-radius: calc(1 * var(--rc-px));
+}
+.rc-link:hover {
+  color: var(--rc-color-highlight);
+}
+/* quality-colored links keep their color and brighten instead */
+.rc-link--colored:hover {
+  color: var(--rc-link-color);
+  filter: brightness(1.35);
+}
+.rc-link--underline-always { text-decoration: underline; }
+.rc-link--underline-hover:hover { text-decoration: underline; }

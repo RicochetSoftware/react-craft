@@ -1,0 +1,19 @@
+.rc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.75));
+  opacity: 0;
+  transition-property: opacity;
+  transition-timing-function: ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.rc-backdrop[data-open] {
+  opacity: 1;
+}
+.rc-backdrop--invisible {
+  background: transparent;
+}

@@ -1,0 +1,86 @@
+/*
+ * UI-DialogBox-Divider is 256x32 but the art only spans x 0..193, y 0..16.
+ * 3-slice it (caps 8 source px); the right slice also covers the 63px
+ * transparent tail, pushed outside the box with border-image-outset. 16 source px -> 8 units.
+ */
+.rc-divider {
+  --div-h: 8;
+  margin: calc(6 * var(--rc-px)) 0;
+  border: 0;
+  flex-shrink: 0;
+}
+
+.rc-divider--horizontal.rc-divider--ornate:not(.rc-divider--text),
+.rc-divider--text.rc-divider--ornate::before,
+.rc-divider--text.rc-divider--ornate::after {
+  height: calc(var(--div-h) * var(--rc-px));
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0 calc(4 * var(--rc-px));
+  border-image-source: var(--rc-dialog-divider);
+  border-image-slice: 0 71 16 8 fill;
+  border-image-width: 0 calc(35.5 * var(--rc-px)) 0 calc(4 * var(--rc-px));
+  border-image-outset: 0 calc(31.5 * var(--rc-px)) 0 0;
+  border-image-repeat: stretch;
+}
+
+.rc-root:not([data-rc-ready]) .rc-divider--ornate:not(.rc-divider--text),
+.rc-root:not([data-rc-ready]) .rc-divider--text.rc-divider--ornate::before,
+.rc-root:not([data-rc-ready]) .rc-divider--text.rc-divider--ornate::after {
+  height: 0;
+  border-width: calc(1 * var(--rc-px)) 0 0;
+  border-color: rgb(140 140 140 / 0.6);
+}
+
+.rc-divider--horizontal.rc-divider--line:not(.rc-divider--text),
+.rc-divider--text.rc-divider--line::before,
+.rc-divider--text.rc-divider--line::after {
+  height: calc(1 * var(--rc-px));
+  background: linear-gradient(90deg, transparent, rgb(255 209 0 / 0.55) 15%, rgb(255 209 0 / 0.55) 85%, transparent);
+}
+
+.rc-divider--inset { margin-left: calc(72 * var(--rc-px)); }
+.rc-divider--middle.rc-divider--horizontal { margin-left: calc(16 * var(--rc-px)); margin-right: calc(16 * var(--rc-px)); }
+
+/* Vertical: no vertical art exists, so a beveled steel rule in the border colors */
+.rc-divider--vertical {
+  width: calc(3 * var(--rc-px));
+  height: 100%;
+  min-height: calc(16 * var(--rc-px));
+  margin: 0 calc(6 * var(--rc-px));
+  background: linear-gradient(90deg, #1a1a1a, #8a8a8a 40%, #4a4a4a 70%, #111);
+  box-shadow: 0 0 0 calc(0.5 * var(--rc-px)) #000;
+}
+.rc-divider--vertical.rc-divider--line {
+  width: calc(1 * var(--rc-px));
+  background: linear-gradient(180deg, transparent, rgb(255 209 0 / 0.55) 15%, rgb(255 209 0 / 0.55) 85%, transparent);
+  box-shadow: none;
+}
+.rc-divider--vertical.rc-divider--middle {
+  margin-top: calc(8 * var(--rc-px));
+  margin-bottom: calc(8 * var(--rc-px));
+}
+.rc-divider--flex-item {
+  height: auto;
+  align-self: stretch;
+}
+
+/* With text */
+.rc-divider--text {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--rc-color-normal);
+  font-size: calc(11 * var(--rc-px));
+}
+.rc-divider--text::before,
+.rc-divider--text::after {
+  content: "";
+  flex: 1 1 0;
+  min-width: calc(16 * var(--rc-px));
+}
+.rc-divider--text-left::before { flex: 0 0 10%; }
+.rc-divider--text-right::after { flex: 0 0 10%; }
+.rc-divider__text {
+  padding: 0 calc(8 * var(--rc-px));
+}

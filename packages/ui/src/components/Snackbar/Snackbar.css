@@ -1,0 +1,77 @@
+.rc-snackbar {
+  position: fixed;
+  z-index: 1400;
+  display: flex;
+  pointer-events: auto;
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-timing-function: ease;
+}
+.rc-snackbar[data-open] {
+  opacity: 1;
+  transform: none;
+}
+
+.rc-snackbar--top { top: calc(24 * var(--rc-px)); }
+.rc-snackbar--bottom { bottom: calc(24 * var(--rc-px)); }
+.rc-snackbar--left { left: calc(24 * var(--rc-px)); }
+.rc-snackbar--right { right: calc(24 * var(--rc-px)); }
+.rc-snackbar--center { left: 50%; translate: -50% 0; }
+
+.rc-snackbar--default.rc-snackbar--bottom { transform: translateY(calc(8 * var(--rc-px))); }
+.rc-snackbar--default.rc-snackbar--top { transform: translateY(calc(-8 * var(--rc-px))); }
+
+.rc-snackbar--inline {
+  position: relative;
+  inset: auto;
+  translate: none;
+}
+
+/*
+ * UIErrorsFrame (uierrorsframe.xml): 512x60 MessageFrame anchored TOP of
+ * UIParent at y=-122, ErrorFont centred, displayDuration=5.
+ */
+.rc-snackbar--error {
+  top: calc(122 * var(--rc-px));
+  width: calc(512 * var(--rc-px));
+  max-width: calc(100vw - 32 * var(--rc-px));
+  justify-content: center;
+  pointer-events: none;
+}
+.rc-snackbar--error.rc-snackbar--bottom {
+  top: auto;
+}
+.rc-snackbar--error.rc-snackbar--inline {
+  top: auto;
+}
+
+.rc-snackbar__error {
+  text-align: center;
+  font-size: calc(16 * var(--rc-px));
+  color: rgb(255 26 26);
+  text-shadow: calc(1 * var(--rc-px)) calc(1 * var(--rc-px)) 0 #000;
+}
+
+.rc-snackbar-content {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--rc-px));
+  min-width: calc(220 * var(--rc-px));
+  max-width: calc(480 * var(--rc-px));
+  padding: calc(9 * var(--rc-px)) calc(12 * var(--rc-px));
+  filter: drop-shadow(0 calc(2 * var(--rc-px)) calc(6 * var(--rc-px)) rgb(0 0 0 / 0.6));
+}
+.rc-snackbar-content__message {
+  flex: 1 1 auto;
+}
+.rc-snackbar-content__action {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--rc-px));
+  margin-right: calc(-4 * var(--rc-px));
+}
+
+/* UIErrorsFrame lines appear instantly; only the exit fades */
+.rc-snackbar--error[data-open] {
+  transition-duration: 0s !important;
+}

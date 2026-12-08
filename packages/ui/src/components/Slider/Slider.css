@@ -1,0 +1,225 @@
+/*
+ * OptionsSliderTemplate. The whole 144x17 groove is the slider backdrop; the
+ * thumb is a 32x32 texture with the knob painted in its middle, centered on
+ * the value. HitRectInsets top/bottom -10 -> extra vertical hit area.
+ */
+.rc-slider {
+  --sl-h: 17;
+  --sl-thumb: 32;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  width: calc(144 * var(--rc-px));
+  max-width: 100%;
+  touch-action: none;
+  user-select: none;
+}
+
+.rc-slider--small {
+  --sl-h: 14;
+  --sl-thumb: 26;
+}
+
+.rc-slider__label {
+  display: block;
+  text-align: center;
+  margin-bottom: calc(2 * var(--rc-px));
+  font-size: calc(10 * var(--rc-px));
+}
+
+.rc-slider__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* HitRectInsets -10 top/bottom */
+  padding: calc(8 * var(--rc-px)) 0;
+  margin: calc(-8 * var(--rc-px)) 0;
+  cursor: pointer;
+}
+
+.rc-slider__track {
+  position: relative;
+  width: 100%;
+  height: calc(var(--sl-h) * var(--rc-px));
+}
+
+/* Value fill inside the groove's insets (3 left/right, 6 top/bottom) */
+.rc-slider__fill {
+  /* Base UI inlines position: relative for horizontal indicators */
+  position: absolute !important;
+  top: calc(5 * var(--rc-px));
+  bottom: calc(5 * var(--rc-px));
+  margin: 0 calc(3 * var(--rc-px));
+  background-color: rgb(255 190 0 / 0.75);
+  background-image: var(--rc-bar-statusbar);
+  background-size: 100% 100%;
+  background-blend-mode: multiply;
+  border-radius: calc(1 * var(--rc-px));
+  pointer-events: none;
+}
+.rc-slider--small .rc-slider__fill {
+  top: calc(4 * var(--rc-px));
+  bottom: calc(4 * var(--rc-px));
+}
+
+.rc-slider__thumb {
+  position: absolute;
+  top: 50%;
+  width: calc(var(--sl-thumb) * var(--rc-px));
+  height: calc(var(--sl-thumb) * var(--rc-px));
+  /* Base UI sets left/translate for horizontal; we only nudge vertically */
+  background: var(--rc-slider-thumb-horizontal) center / 100% 100% no-repeat;
+  z-index: 2;
+}
+.rc-slider__thumb:focus-visible,
+.rc-slider__thumb:has(:focus-visible) {
+  box-shadow: none;
+  filter: brightness(1.4) drop-shadow(0 0 calc(3 * var(--rc-px)) rgb(255 209 0 / 0.85));
+}
+.rc-slider__control:hover .rc-slider__thumb,
+.rc-slider__thumb[data-dragging] {
+  filter: brightness(1.3);
+}
+
+.rc-slider__mark {
+  position: absolute;
+  top: 100%;
+  width: calc(1 * var(--rc-px));
+  height: calc(4 * var(--rc-px));
+  margin-left: calc(-0.5 * var(--rc-px));
+  margin-top: calc(1 * var(--rc-px));
+  background: rgb(170 170 170 / 0.8);
+  pointer-events: none;
+}
+.rc-slider__mark--active {
+  background: var(--rc-color-normal);
+}
+
+.rc-slider__marklabels {
+  position: relative;
+  height: calc(14 * var(--rc-px));
+  margin: calc(5 * var(--rc-px)) calc(3 * var(--rc-px)) 0;
+}
+.rc-slider__marklabel {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: calc(10 * var(--rc-px));
+  color: var(--rc-color-normal);
+}
+
+/* $parentLow / $parentHigh: TOPLEFT/TOPRIGHT of the groove's bottom, offset (-4|4, 3) */
+.rc-slider__limits {
+  display: flex;
+  justify-content: space-between;
+  margin: calc(3 * var(--rc-px)) calc(-4 * var(--rc-px)) 0;
+  font-size: calc(10 * var(--rc-px));
+  pointer-events: none;
+}
+
+/* Base UI inlines height/width: inherit on the indicator; size it from the insets instead */
+.rc-slider--horizontal .rc-slider__fill { height: auto !important; }
+.rc-slider--vertical .rc-slider__fill { width: auto !important; }
+
+/* value label: a tiny GameTooltip over the thumb (thinner edge so it fits) */
+.rc-slider__value {
+  --bd-edge: 10;
+  --bd-il: 3;
+  --bd-ir: 3;
+  --bd-it: 3;
+  --bd-ib: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  position: absolute;
+  bottom: calc(100% - 4 * var(--rc-px));
+  left: 50%;
+  translate: -50% 0;
+  padding: calc(5 * var(--rc-px)) calc(6 * var(--rc-px));
+  min-width: calc(24 * var(--rc-px));
+  text-align: center;
+  white-space: nowrap;
+  font-size: calc(10 * var(--rc-px));
+  color: var(--rc-color-highlight);
+  opacity: 0;
+  transition: opacity 100ms;
+  pointer-events: none;
+}
+.rc-slider__value--on,
+.rc-slider__thumb:hover .rc-slider__value,
+.rc-slider__thumb[data-dragging] .rc-slider__value,
+.rc-slider__thumb:focus-within .rc-slider__value {
+  opacity: 1;
+}
+
+/* disabled: OptionsSlider greys out the knob */
+.rc-slider[data-disabled] {
+  filter: grayscale(1) brightness(0.7);
+}
+.rc-slider[data-disabled] .rc-slider__control {
+  cursor: default;
+}
+
+/* ---- vertical ---- */
+.rc-slider--vertical {
+  width: auto;
+  height: calc(144 * var(--rc-px));
+  flex-direction: row;
+  align-items: stretch;
+}
+.rc-slider--vertical .rc-slider__control {
+  flex-direction: column;
+  padding: 0 calc(8 * var(--rc-px));
+  margin: 0 calc(-8 * var(--rc-px));
+}
+.rc-slider--vertical .rc-slider__track {
+  width: calc(var(--sl-h) * var(--rc-px));
+  height: 100%;
+}
+.rc-slider--vertical .rc-slider__fill {
+  top: auto;
+  left: calc(5 * var(--rc-px));
+  right: calc(5 * var(--rc-px));
+  margin: calc(3 * var(--rc-px)) 0;
+}
+.rc-slider--vertical .rc-slider__thumb {
+  top: auto;
+  left: 50%;
+  background-image: var(--rc-slider-thumb-vertical);
+}
+.rc-slider--vertical .rc-slider__mark {
+  top: auto;
+  left: 100%;
+  width: calc(4 * var(--rc-px));
+  height: calc(1 * var(--rc-px));
+  margin: 0 0 calc(-0.5 * var(--rc-px)) calc(1 * var(--rc-px));
+}
+.rc-slider--vertical .rc-slider__marklabels {
+  height: auto;
+  width: calc(30 * var(--rc-px));
+  margin: calc(3 * var(--rc-px)) 0 calc(3 * var(--rc-px)) calc(6 * var(--rc-px));
+}
+.rc-slider--vertical .rc-slider__marklabel {
+  transform: translateY(50%);
+}
+.rc-slider--vertical .rc-slider__limits {
+  flex-direction: column;
+  margin: calc(-4 * var(--rc-px)) 0 calc(-4 * var(--rc-px)) calc(4 * var(--rc-px));
+}
+.rc-slider--vertical .rc-slider__label {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  margin: 0 calc(4 * var(--rc-px)) 0 0;
+}
+
+.rc-root:not([data-rc-ready]) .rc-slider__thumb {
+  background: none;
+}
+.rc-root:not([data-rc-ready]) .rc-slider__thumb::before {
+  content: "";
+  position: absolute;
+  inset: 22% 40%;
+  border-radius: 2px;
+  background: linear-gradient(#ddd, #777);
+}

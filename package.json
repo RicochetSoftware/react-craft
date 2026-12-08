@@ -1,0 +1,13 @@
+{
+  "name": "react-craft-monorepo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter docs dev",
+    "build": "pnpm --filter @react-craft/ui build && pnpm --filter docs build",
+    "test": "pnpm --filter @react-craft/ui test && pnpm --filter @react-craft/assets test",
+    "typecheck": "pnpm -r typecheck",
+    "assets": "node packages/assets/bin/react-craft-assets.mjs --out apps/docs/public/wow --dump .cache"
+  },
+  "packageManager": "pnpm@10.0.0"
+}

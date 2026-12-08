@@ -1,0 +1,87 @@
+.rc-avatar {
+  --av: 32;
+  --av-s: calc(var(--av) * var(--rc-px));
+  --av-ring: rgb(201 165 70);
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--av-s);
+  height: var(--av-s);
+  background: #0b0b10;
+  color: var(--rc-color-normal);
+  font-size: calc(var(--av) * 0.42 * var(--rc-px));
+  user-select: none;
+}
+
+.rc-avatar__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.rc-avatar__glyph {
+  font-size: 1.2em;
+}
+
+.rc-avatar--fallback {
+  background: radial-gradient(circle at 35% 30%, #3a3448, #120f18 70%);
+}
+
+/* square: icon set in UI-Quickslot2, 64x64 around 37 */
+.rc-avatar--square {
+  margin: calc(var(--av) * 0.14 * var(--rc-px));
+}
+.rc-avatar--square::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--av-s) * 64 / 37);
+  height: calc(var(--av-s) * 64 / 37);
+  left: 50%;
+  top: calc(50% + 1 * var(--rc-px));
+  transform: translate(-50%, -50%);
+  background: var(--rc-slot-quickslot) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.rc-avatar--rounded {
+  border-radius: calc(4 * var(--rc-px));
+  box-shadow:
+    0 0 0 calc(1 * var(--rc-px)) #000,
+    0 0 0 calc(2 * var(--rc-px)) var(--av-ring);
+}
+
+/* circular: unit-frame portrait */
+.rc-avatar--circular {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 calc(1 * var(--rc-px)) #000,
+    0 0 0 calc(3 * var(--rc-px)) var(--av-ring),
+    0 0 0 calc(4 * var(--rc-px)) #000,
+    inset 0 0 calc(6 * var(--rc-px)) rgb(0 0 0 / 0.8);
+  background-clip: padding-box;
+}
+.rc-avatar--circular .rc-avatar__img {
+  /* icons have a baked 1px dark rim; zoom past it like SetTexCoord(.08,.92,.08,.92) */
+  transform: scale(1.12);
+  clip-path: circle(44.6%);
+}
+
+.rc-avatar-group {
+  display: inline-flex;
+  align-items: center;
+}
+.rc-avatar-group > .rc-avatar + .rc-avatar {
+  margin-left: calc(var(--av-overlap, 8) * -1 * var(--rc-px));
+}
+.rc-avatar-group > .rc-avatar--square + .rc-avatar--square {
+  margin-left: calc((var(--av-overlap, 8) * -1 + var(--av) * 0.14) * var(--rc-px));
+}
+
+.rc-avatar-group__surplus {
+  font-family: var(--rc-font-number);
+  color: var(--rc-color-highlight);
+}

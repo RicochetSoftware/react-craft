@@ -1,0 +1,48 @@
+/* SmallMoneyFrameTemplate: NumberFontNormal (ArialN 14, outlined), coin 13x13,
+ * text right-aligned 13 left of the coin, 4 units between denominations. */
+.rc-money {
+  --money-icon: 13;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4 * var(--rc-px));
+  font-family: var(--rc-font-number);
+  font-size: calc(14 * var(--rc-px));
+  color: var(--rc-color-highlight);
+  text-shadow:
+    calc(-1 * var(--rc-px)) 0 0 #000, calc(1 * var(--rc-px)) 0 0 #000,
+    0 calc(-1 * var(--rc-px)) 0 #000, 0 calc(1 * var(--rc-px)) 0 #000;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.rc-money--medium {
+  --money-icon: 19;
+  font-size: calc(16 * var(--rc-px));
+}
+
+.rc-money--insufficient {
+  color: var(--rc-color-red);
+}
+
+.rc-money__coin {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(1 * var(--rc-px));
+}
+
+.rc-money__coin::after {
+  content: "";
+  display: inline-block;
+  width: calc(var(--money-icon) * var(--rc-px));
+  height: calc(var(--money-icon) * var(--rc-px));
+  background-size: 100% 100%;
+  border-radius: 50%;
+}
+
+.rc-money__coin--gold::after { background-image: var(--rc-money-gold); background-color: var(--money-fallback, transparent); }
+.rc-money__coin--silver::after { background-image: var(--rc-money-silver); }
+.rc-money__coin--copper::after { background-image: var(--rc-money-copper); }
+
+.rc-root:not([data-rc-ready]) .rc-money__coin--gold::after { background: #e8c547; }
+.rc-root:not([data-rc-ready]) .rc-money__coin--silver::after { background: #c0c0c0; }
+.rc-root:not([data-rc-ready]) .rc-money__coin--copper::after { background: #b5683c; }

@@ -1,0 +1,19 @@
+.rc-btngroup {
+  display: inline-flex;
+  gap: calc(1 * var(--rc-px));
+}
+
+.rc-btngroup--vertical {
+  flex-direction: column;
+  gap: calc(2 * var(--rc-px));
+}
+
+.rc-btngroup--full {
+  display: flex;
+  width: 100%;
+}
+
+.rc-btngroup--full.rc-btngroup--horizontal > * {
+  flex: 1 1 0;
+  min-width: 0;
+}

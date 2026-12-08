@@ -1,0 +1,58 @@
+/* MUI Grid v2 on flexbox. Sizes/offsets/gaps arrive as per-breakpoint custom properties. */
+.rc-grid {
+  box-sizing: border-box;
+  min-width: 0;
+  /* don't inherit a parent item's size */
+  --rc-gf: initial;
+  --rc-gw: initial;
+  --rc-go: initial;
+}
+
+.rc-grid--container {
+  /* nested containers don't inherit spacing (inline values override) */
+  --rc-grg-xs: initial; --rc-grg-sm: initial; --rc-grg-md: initial; --rc-grg-lg: initial; --rc-grg-xl: initial;
+  --rc-gcg-xs: initial; --rc-gcg-sm: initial; --rc-gcg-md: initial; --rc-gcg-lg: initial; --rc-gcg-xl: initial;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--rc-grg-xs, 0px);
+  column-gap: var(--rc-gcg-xs, 0px);
+}
+
+.rc-grid--item {
+  flex: var(--rc-gf, 0 1 auto);
+  width: var(--rc-gw, auto);
+  margin-left: var(--rc-go, 0);
+}
+
+.rc-grid--xs { --rc-gf: var(--rc-gf-xs); --rc-gw: var(--rc-gw-xs); }
+.rc-grid--o-xs { --rc-go: var(--rc-go-xs); }
+
+@media (min-width: 600px) {
+  .rc-grid--container { row-gap: var(--rc-grg-sm, var(--rc-grg-xs, 0px)); column-gap: var(--rc-gcg-sm, var(--rc-gcg-xs, 0px)); }
+  .rc-grid--sm { --rc-gf: var(--rc-gf-sm); --rc-gw: var(--rc-gw-sm); }
+  .rc-grid--o-sm { --rc-go: var(--rc-go-sm); }
+}
+@media (min-width: 900px) {
+  .rc-grid--container {
+    row-gap: var(--rc-grg-md, var(--rc-grg-sm, var(--rc-grg-xs, 0px)));
+    column-gap: var(--rc-gcg-md, var(--rc-gcg-sm, var(--rc-gcg-xs, 0px)));
+  }
+  .rc-grid--md { --rc-gf: var(--rc-gf-md); --rc-gw: var(--rc-gw-md); }
+  .rc-grid--o-md { --rc-go: var(--rc-go-md); }
+}
+@media (min-width: 1200px) {
+  .rc-grid--container {
+    row-gap: var(--rc-grg-lg, var(--rc-grg-md, var(--rc-grg-sm, var(--rc-grg-xs, 0px))));
+    column-gap: var(--rc-gcg-lg, var(--rc-gcg-md, var(--rc-gcg-sm, var(--rc-gcg-xs, 0px))));
+  }
+  .rc-grid--lg { --rc-gf: var(--rc-gf-lg); --rc-gw: var(--rc-gw-lg); }
+  .rc-grid--o-lg { --rc-go: var(--rc-go-lg); }
+}
+@media (min-width: 1536px) {
+  .rc-grid--container {
+    row-gap: var(--rc-grg-xl, var(--rc-grg-lg, var(--rc-grg-md, var(--rc-grg-sm, var(--rc-grg-xs, 0px)))));
+    column-gap: var(--rc-gcg-xl, var(--rc-gcg-lg, var(--rc-gcg-md, var(--rc-gcg-sm, var(--rc-gcg-xs, 0px)))));
+  }
+  .rc-grid--xl { --rc-gf: var(--rc-gf-xl); --rc-gw: var(--rc-gw-xl); }
+  .rc-grid--o-xl { --rc-go: var(--rc-go-xl); }
+}

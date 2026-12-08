@@ -1,0 +1,121 @@
+/* A pill drawn with the GameTooltip edge (half size) on a pseudo-element, like LFG/role tags. */
+.rc-chip {
+  --chip-h: 22;
+  --chip-fill: rgb(23 23 48 / 0.85);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4 * var(--rc-px));
+  height: calc(var(--chip-h) * var(--rc-px));
+  max-width: 100%;
+  padding: 0 calc(9 * var(--rc-px));
+  color: var(--rc-color-normal);
+  font-size: calc(11 * var(--rc-px));
+  white-space: nowrap;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.rc-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-style: solid;
+  border-color: rgb(160 160 160 / 0.7);
+  border-width: calc(8 * var(--rc-px));
+  border-image-source: var(--rc-backdrop-tooltip-edge);
+  border-image-slice: var(--rc-backdrop-tooltip-edge-src, 16);
+  border-image-repeat: stretch;
+  /* the fill runs under the edge; the rounding matches the tooltip corners */
+  background: var(--chip-fill);
+  background-clip: border-box;
+  border-radius: calc(5 * var(--rc-px));
+}
+
+.rc-root:not([data-rc-ready]) .rc-chip::before {
+  border-width: calc(1 * var(--rc-px));
+  border-radius: calc(11 * var(--rc-px));
+}
+
+.rc-chip--outlined {
+  --chip-fill: transparent;
+}
+
+.rc-chip--small {
+  --chip-h: 18;
+  font-size: calc(10 * var(--rc-px));
+  padding: 0 calc(4 * var(--rc-px));
+}
+
+.rc-chip--clickable {
+  cursor: pointer;
+}
+.rc-chip--clickable:hover {
+  --chip-fill: rgb(60 60 110 / 0.9);
+  color: var(--rc-color-highlight);
+}
+.rc-chip--clickable:active {
+  --chip-fill: rgb(10 10 25 / 0.95);
+}
+
+.rc-chip[data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.rc-chip__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rc-chip__icon,
+.rc-chip__avatar {
+  display: inline-flex;
+  margin-left: calc(-4 * var(--rc-px));
+}
+.rc-chip__icon > :is(img, svg) {
+  width: calc(14 * var(--rc-px));
+  height: calc(14 * var(--rc-px));
+}
+.rc-chip__avatar .rc-avatar {
+  --av: 16 !important;
+  margin: 0;
+}
+.rc-chip__avatar .rc-avatar--square::after {
+  display: none;
+}
+
+/* UIPanelCloseButton art, cropped to its red square */
+.rc-chip__delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(16 * var(--rc-px));
+  height: calc(16 * var(--rc-px));
+  margin-right: calc(-6 * var(--rc-px));
+  background: var(--rc-button-close-up) center / 200% 200% no-repeat;
+  cursor: pointer;
+  position: relative;
+}
+.rc-chip__delete:hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--rc-button-close-highlight) center / 200% 200% no-repeat;
+  mix-blend-mode: plus-lighter;
+}
+.rc-chip__delete:active {
+  background-image: var(--rc-button-close-down);
+}
+.rc-chip__delete:empty::before {
+  content: "";
+}
+.rc-root:not([data-rc-ready]) .rc-chip__delete:empty::before {
+  content: "×";
+  color: var(--rc-color-red);
+}
+.rc-chip__delete:not(:empty) {
+  background: none;
+}

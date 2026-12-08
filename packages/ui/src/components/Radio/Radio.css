@@ -1,0 +1,71 @@
+/* UIRadioButtonTemplate: 16x16 cells from UI-RadioButton */
+.rc-radio {
+  --rb-size: 16;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: calc(var(--rb-size) * var(--rc-px));
+  height: calc(var(--rb-size) * var(--rc-px));
+  /* the radio frame is 16 wide but the label sits ~5 units away (offset x=5) */
+  margin: calc(4 * var(--rc-px)) calc(3 * var(--rc-px));
+  background: var(--rc-radio-up) center / 100% 100% no-repeat;
+  cursor: pointer;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rc-radio--small { --rb-size: 13; }
+.rc-radio--large { --rb-size: 20; }
+
+.rc-radio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--rc-radio-highlight) center / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  pointer-events: none;
+}
+.rc-radio:hover:not([data-disabled])::after,
+.rc-radio:focus-visible::after {
+  opacity: 1;
+}
+
+.rc-radio:focus-visible {
+  border-radius: 50%;
+}
+
+.rc-radio__dot {
+  position: absolute;
+  inset: 0;
+  background: var(--rc-radio-check) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.rc-radio__dot[data-unchecked] {
+  display: none;
+}
+
+.rc-radio[data-disabled] {
+  cursor: default;
+  filter: grayscale(1) brightness(0.7);
+}
+
+.rc-radiogroup {
+  display: flex;
+  flex-direction: column;
+  gap: calc(1 * var(--rc-px));
+}
+.rc-radiogroup--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: calc(14 * var(--rc-px));
+}
+
+.rc-root:not([data-rc-ready]) .rc-radio {
+  background: #111;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 calc(1.5 * var(--rc-px)) #888;
+}
+.rc-root:not([data-rc-ready]) .rc-radio__dot {
+  background: radial-gradient(circle, var(--rc-color-normal) 30%, transparent 34%);
+}

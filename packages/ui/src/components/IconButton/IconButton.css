@@ -1,0 +1,160 @@
+/*
+ * Stock WoW buttons drawn from their Normal/Pushed/Highlight/Disabled textures.
+ * Each variant sets the four texture vars and the native size (source px).
+ */
+.rc-iconbtn {
+  --ib-up: none;
+  --ib-down: var(--ib-up);
+  --ib-hl: var(--rc-button-mouse-highlight);
+  --ib-disabled: var(--ib-up);
+  --ib-w: 24;
+  --ib-h: 24;
+  --ib-scale: 1;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: calc(var(--ib-w) * var(--ib-scale) * var(--rc-px));
+  height: calc(var(--ib-h) * var(--ib-scale) * var(--rc-px));
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: var(--ib-up) center / 100% 100% no-repeat;
+  color: var(--rc-color-normal);
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rc-iconbtn--small { --ib-scale: 0.75; }
+.rc-iconbtn--large { --ib-scale: 1.35; }
+
+.rc-iconbtn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ib-hl) center / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rc-iconbtn:hover::after,
+.rc-iconbtn:focus-visible::after {
+  opacity: 1;
+}
+
+.rc-iconbtn:active:not([data-disabled]) {
+  background-image: var(--ib-down);
+}
+
+.rc-iconbtn[data-disabled] {
+  background-image: var(--ib-disabled);
+  cursor: default;
+}
+
+.rc-iconbtn[data-disabled]::after {
+  display: none;
+}
+
+/* ---- variants -------------------------------------------------------- */
+
+/* UIPanelCloseButton 32x32 */
+.rc-iconbtn--close {
+  --ib-up: var(--rc-button-close-up);
+  --ib-down: var(--rc-button-close-down);
+  --ib-hl: var(--rc-button-close-highlight);
+  --ib-w: 32;
+  --ib-h: 32;
+}
+.rc-iconbtn--close[data-disabled] {
+  filter: grayscale(1) brightness(0.7);
+}
+
+/* UI-PlusButton / UI-MinusButton 16x16 */
+.rc-iconbtn--plus,
+.rc-iconbtn--minus {
+  --ib-hl: var(--rc-button-plus-highlight);
+  --ib-w: 16;
+  --ib-h: 16;
+}
+.rc-iconbtn--plus {
+  --ib-up: var(--rc-button-plus-up);
+  --ib-down: var(--rc-button-plus-down);
+}
+.rc-iconbtn--minus {
+  --ib-up: var(--rc-button-minus-up);
+  --ib-down: var(--rc-button-minus-down);
+}
+.rc-iconbtn--plus[data-disabled],
+.rc-iconbtn--minus[data-disabled] {
+  filter: grayscale(1) brightness(0.7);
+}
+
+/* UI-SpellbookIcon-PrevPage / NextPage 32x32 */
+.rc-iconbtn--prev {
+  --ib-up: var(--rc-button-prev-up);
+  --ib-down: var(--rc-button-prev-down);
+  --ib-disabled: var(--rc-button-prev-disabled);
+  --ib-w: 32;
+  --ib-h: 32;
+}
+.rc-iconbtn--next {
+  --ib-up: var(--rc-button-next-up);
+  --ib-down: var(--rc-button-next-down);
+  --ib-disabled: var(--rc-button-next-disabled);
+  --ib-w: 32;
+  --ib-h: 32;
+}
+
+/* UIPanelScrollUp/DownButtonTemplate 18x16 */
+.rc-iconbtn--scrollUp {
+  --ib-up: var(--rc-button-scroll-up-up);
+  --ib-down: var(--rc-button-scroll-up-down);
+  --ib-hl: var(--rc-button-scroll-up-highlight);
+  --ib-disabled: var(--rc-button-scroll-up-disabled);
+  --ib-w: 18;
+  --ib-h: 16;
+}
+.rc-iconbtn--scrollDown {
+  --ib-up: var(--rc-button-scroll-down-up);
+  --ib-down: var(--rc-button-scroll-down-down);
+  --ib-hl: var(--rc-button-scroll-down-highlight);
+  --ib-disabled: var(--rc-button-scroll-down-disabled);
+  --ib-w: 18;
+  --ib-h: 16;
+}
+
+/* default: an arbitrary icon (img/svg/text) with the round mouse highlight */
+.rc-iconbtn--default {
+  --ib-w: 24;
+  --ib-h: 24;
+  background: none;
+  border-radius: 50%;
+}
+.rc-iconbtn--default:active:not([data-disabled]) > * {
+  transform: translate(calc(1 * var(--rc-px)), calc(1 * var(--rc-px)));
+}
+.rc-iconbtn--default[data-disabled] {
+  color: var(--rc-color-gray);
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.rc-iconbtn--default > :is(img, svg) {
+  width: 75%;
+  height: 75%;
+  object-fit: contain;
+}
+.rc-iconbtn--default > img {
+  border-radius: calc(2 * var(--rc-px));
+}
+
+/* Fallback before textures load: draw something clickable */
+.rc-root:not([data-rc-ready]) .rc-iconbtn:not(.rc-iconbtn--default) {
+  background: rgb(80 10 10);
+  border-radius: calc(4 * var(--rc-px));
+  box-shadow: inset 0 0 0 calc(1 * var(--rc-px)) #777;
+}

@@ -1,0 +1,154 @@
+.rc-list {
+  list-style: none;
+  margin: 0;
+  padding: calc(4 * var(--rc-px)) 0;
+  position: relative;
+}
+.rc-list--no-padding {
+  padding: 0;
+}
+
+/* QuestLogTitleButtonTemplate rows are 16 tall; FriendsFrame buttons 34 with two lines */
+.rc-list-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--rc-px));
+  min-height: calc(20 * var(--rc-px));
+  padding: calc(3 * var(--rc-px)) calc(10 * var(--rc-px));
+  width: 100%;
+  text-align: left;
+  color: var(--rc-color-normal);
+  text-decoration: none;
+}
+.rc-list-item--dense {
+  min-height: calc(16 * var(--rc-px));
+  padding-top: calc(1 * var(--rc-px));
+  padding-bottom: calc(1 * var(--rc-px));
+}
+.rc-list-item--no-gutters { padding-left: 0; padding-right: 0; }
+.rc-list-item--no-padding { padding: 0; }
+.rc-list-item--align-start { align-items: flex-start; }
+.rc-list-item--with-action { padding-right: calc(40 * var(--rc-px)); }
+.rc-list-item--divider {
+  border-bottom: calc(1 * var(--rc-px)) solid transparent;
+  border-image: linear-gradient(90deg, transparent, rgb(255 209 0 / 0.25), transparent) 1;
+}
+
+.rc-list-item__action {
+  position: absolute;
+  right: calc(8 * var(--rc-px));
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+}
+
+/* --- ListItemButton ------------------------------------------------------ */
+.rc-list-item-button {
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.rc-list-item-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--rc-button-quest-highlight);
+  background-size: 100% 100%;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  pointer-events: none;
+}
+.rc-root:not([data-rc-ready]) .rc-list-item-button::before {
+  background: linear-gradient(90deg, rgb(255 209 0 / 0.25), rgb(255 209 0 / 0.05));
+}
+
+.rc-list-item-button:hover::before,
+.rc-list-item-button:focus-visible::before {
+  opacity: 0.75;
+}
+.rc-list-item-button[data-selected]::before {
+  opacity: 1;
+}
+
+.rc-list-item-button:hover,
+.rc-list-item-button:focus-visible,
+.rc-list-item-button[data-selected] {
+  color: var(--rc-color-highlight);
+}
+
+.rc-list-item-button:focus-visible {
+  box-shadow: none;
+}
+
+.rc-list-item-button[data-disabled] {
+  color: var(--rc-color-gray);
+  cursor: default;
+}
+.rc-list-item-button[data-disabled]::before {
+  display: none;
+}
+
+/* --- parts --------------------------------------------------------------- */
+.rc-list-item-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  min-width: calc(24 * var(--rc-px));
+  color: inherit;
+}
+.rc-list-item-icon > :is(img, svg) {
+  width: calc(16 * var(--rc-px));
+  height: calc(16 * var(--rc-px));
+}
+
+.rc-list-item-avatar {
+  flex-shrink: 0;
+  min-width: calc(40 * var(--rc-px));
+  display: inline-flex;
+}
+
+.rc-list-item-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(1 * var(--rc-px));
+  position: relative;
+}
+.rc-list-item-text--inset {
+  padding-left: calc(32 * var(--rc-px));
+}
+
+.rc-list-item-text__primary {
+  font-size: calc(12 * var(--rc-px));
+  color: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rc-list-item-text__secondary {
+  font-size: calc(10 * var(--rc-px));
+  color: rgb(200 200 200);
+}
+
+/* --- ListSubheader ------------------------------------------------------- */
+.rc-list-subheader {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  min-height: calc(20 * var(--rc-px));
+  padding: calc(2 * var(--rc-px)) calc(10 * var(--rc-px));
+  color: var(--rc-color-normal);
+  font-size: calc(11 * var(--rc-px));
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.35) 70%, transparent);
+  border-top: calc(1 * var(--rc-px)) solid rgb(255 209 0 / 0.15);
+  z-index: 1;
+}
+.rc-list-subheader--sticky {
+  position: sticky;
+  top: 0;
+}
+.rc-list-subheader--no-gutters { padding-left: 0; padding-right: 0; }
+.rc-list-subheader--inset { padding-left: calc(42 * var(--rc-px)); }

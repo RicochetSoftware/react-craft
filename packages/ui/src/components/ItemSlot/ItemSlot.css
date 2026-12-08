@@ -1,0 +1,151 @@
+/* ItemButtonTemplate / ActionButtonTemplate. --slot is the icon size in WoW units. */
+.rc-item-slot {
+  --slot: 37;
+  --s: calc(var(--slot) * var(--rc-px));
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--slot) * 0.14 * var(--rc-px));
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  /* no isolation: the ADD-blended border/highlight must reach the page behind the frame */
+}
+
+/* NormalTexture: UI-Quickslot2, 64x64 around a 37 button, anchored CENTER (0,-1) */
+.rc-item-slot::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  width: calc(var(--s) * 64 / 37);
+  height: calc(var(--s) * 64 / 37);
+  left: 50%;
+  top: calc(50% + 1 * var(--rc-px));
+  transform: translate(-50%, -50%);
+  background: var(--rc-slot-quickslot) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* HighlightTexture: ButtonHilight-Square, ADD */
+.rc-item-slot::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: var(--rc-slot-highlight) center / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rc-item-slot:hover:not([data-disabled])::after,
+.rc-item-slot:focus-visible::after {
+  opacity: 1;
+}
+
+/* CheckedTexture: CheckButtonHilight, ADD */
+.rc-item-slot[data-checked]::after {
+  background-image: var(--rc-slot-checked);
+  opacity: 1;
+}
+
+/* Empty: the bag-slot art fills the frame instead of an icon */
+.rc-item-slot[data-empty] {
+  background: var(--rc-slot-empty) center / calc(var(--s) * 64 / 41) no-repeat, rgb(0 0 0 / 0.6);
+}
+.rc-item-slot[data-empty]::before {
+  display: none;
+}
+
+.rc-item-slot__icon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: block;
+  user-select: none;
+}
+
+/* PushedTexture: icon nudges in */
+.rc-item-slot:active:not([data-disabled]) .rc-item-slot__icon {
+  inset: calc(1 * var(--rc-px)) 0 0 calc(1 * var(--rc-px));
+  filter: brightness(0.75);
+}
+
+.rc-item-slot[data-disabled] {
+  cursor: default;
+}
+.rc-item-slot[data-disabled] .rc-item-slot__icon {
+  filter: grayscale(1) brightness(0.6);
+}
+
+.rc-item-slot--unusable .rc-item-slot__icon {
+  filter: sepia(1) saturate(6) hue-rotate(-50deg) brightness(0.75);
+}
+
+/* Cooldown model swipe: dark sector shrinking clockwise from 12 o'clock */
+.rc-item-slot__cooldown {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: conic-gradient(transparent 0deg var(--cd), rgb(0 0 0 / 0.72) var(--cd) 360deg);
+  pointer-events: none;
+}
+
+/* UI-ActionButton-Border (62 for a 36 button) multiplied by the quality color, then ADDed */
+.rc-item-slot__border {
+  position: absolute;
+  z-index: 5;
+  width: calc(var(--s) * 62 / 36);
+  height: calc(var(--s) * 62 / 36);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-image: var(--rc-slot-action-border), linear-gradient(var(--q), var(--q));
+  /* the color layer stops short of the edge: the texture's rim is black anyway, and a
+   * full-size layer bleeds a faint colored outline through the resampled image edge */
+  background-size: 100% 100%, 86% 86%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-blend-mode: multiply;
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+}
+.rc-root:not([data-rc-ready]) .rc-item-slot__border {
+  width: var(--s);
+  height: var(--s);
+  background: none;
+  box-shadow: inset 0 0 0 calc(2 * var(--rc-px)) var(--q);
+}
+
+/* Count: NumberFontNormal (ArialN 14, outlined) at BOTTOMRIGHT (-5, 2) */
+.rc-item-slot__count,
+.rc-item-slot__hotkey {
+  position: absolute;
+  z-index: 6;
+  font-family: var(--rc-font-number);
+  line-height: 1;
+  color: var(--rc-color-highlight);
+  text-shadow:
+    calc(-1 * var(--rc-px)) 0 0 #000, calc(1 * var(--rc-px)) 0 0 #000,
+    0 calc(-1 * var(--rc-px)) 0 #000, 0 calc(1 * var(--rc-px)) 0 #000;
+  pointer-events: none;
+}
+.rc-item-slot__count {
+  right: calc(3 * var(--rc-px));
+  bottom: calc(2 * var(--rc-px));
+  font-size: calc(14 * var(--rc-px));
+}
+/* HotKey: NumberFontNormalSmallGray at TOPLEFT (-2,-2), right-justified across the button */
+.rc-item-slot__hotkey {
+  top: calc(3 * var(--rc-px));
+  right: calc(3 * var(--rc-px));
+  font-size: calc(12 * var(--rc-px));
+  color: rgb(153 153 153);
+}

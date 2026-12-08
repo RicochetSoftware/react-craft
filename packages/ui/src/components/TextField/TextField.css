@@ -1,0 +1,136 @@
+/*
+ * InputBoxTemplate: Common-Input-Border, Left/Right 8x20, Middle stretched.
+ * The left cap is anchored 5 units outside the EditBox (offset -5), so the
+ * text sits right against the inner edge; ChatFontNormal (Arial Narrow 14).
+ */
+.rc-input {
+  --in-h: 20;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(3 * var(--rc-px));
+  min-width: calc(120 * var(--rc-px));
+  color: var(--rc-color-highlight);
+  font-family: var(--rc-font-number);
+  font-size: calc(14 * var(--rc-px));
+  cursor: text;
+}
+
+.rc-input--full {
+  display: flex;
+  width: 100%;
+}
+
+/* single-line: the border lives on ::before so error/focus can tint it */
+.rc-input--single {
+  height: calc(var(--in-h) * var(--rc-px));
+  padding: 0 calc(7 * var(--rc-px)) 0 calc(7 * var(--rc-px));
+}
+.rc-input--single::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 0 solid transparent;
+  border-width: 0 calc(var(--rc-input-border-disp-r, 8) * var(--rc-px)) 0 calc(var(--rc-input-border-disp-l, 8) * var(--rc-px));
+  border-image-source: var(--rc-input-border);
+  border-image-slice: 0 var(--rc-input-border-slice-r, 8) 0 var(--rc-input-border-slice-l, 8) fill;
+  border-image-repeat: stretch;
+  pointer-events: none;
+}
+.rc-input--small {
+  --in-h: 18;
+  font-size: calc(12 * var(--rc-px));
+}
+
+.rc-input > :not(.rc-input__field) {
+  position: relative;
+  z-index: 1;
+}
+
+.rc-input__field {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-shadow: var(--rc-shadow);
+  caret-color: var(--rc-color-normal);
+}
+
+.rc-input__field::placeholder {
+  color: rgb(150 150 150);
+  opacity: 1;
+}
+
+/* focus: WoW shows only the caret; add a soft gold edge glow for the web */
+.rc-input--single:focus-within::before {
+  filter: brightness(1.25) drop-shadow(0 0 calc(3 * var(--rc-px)) rgb(255 209 0 / 0.55));
+}
+
+.rc-input--error.rc-input--single::before {
+  filter: sepia(1) saturate(6) hue-rotate(-50deg) brightness(0.9);
+}
+.rc-input--error .rc-input__field {
+  caret-color: var(--rc-color-red);
+}
+
+.rc-input--disabled {
+  color: var(--rc-color-gray);
+  cursor: default;
+}
+.rc-input--disabled.rc-input--single::before {
+  filter: grayscale(1) brightness(0.6);
+}
+
+/* multiline: OptionsBox border with a dark fill (MacroFrame text area) */
+.rc-input--multiline {
+  align-items: flex-start;
+  padding: calc(8 * var(--rc-px)) calc(10 * var(--rc-px));
+  --bd-color: rgb(0 0 0 / 0.6);
+}
+.rc-input--multiline .rc-input__field {
+  resize: vertical;
+  height: auto;
+  line-height: 1.3;
+}
+.rc-input--multiline:focus-within::after {
+  filter: brightness(1.3) drop-shadow(0 0 calc(3 * var(--rc-px)) rgb(255 209 0 / 0.5));
+}
+.rc-input--multiline.rc-input--error::after {
+  filter: sepia(1) saturate(6) hue-rotate(-50deg);
+}
+
+/* Fallback before textures load */
+.rc-root:not([data-rc-ready]) .rc-input--single::before {
+  border-width: 0;
+  background: rgb(0 0 0 / 0.55);
+  box-shadow: inset 0 0 0 calc(1 * var(--rc-px)) #666;
+  border-radius: calc(3 * var(--rc-px));
+}
+
+.rc-adornment {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  color: rgb(170 170 170);
+  font-family: var(--rc-font-body);
+  font-size: calc(10 * var(--rc-px));
+  white-space: nowrap;
+}
+.rc-adornment > :is(img, svg) {
+  width: calc(14 * var(--rc-px));
+  height: calc(14 * var(--rc-px));
+}
+
+.rc-textfield .rc-inputlabel {
+  margin-left: calc(2 * var(--rc-px));
+}

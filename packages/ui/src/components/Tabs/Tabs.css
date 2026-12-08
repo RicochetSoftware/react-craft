@@ -1,0 +1,228 @@
+/*
+ * Bottom tabs: CharacterFrameTabButtonTemplate (framexml/characterframetemplates.xml)
+ *   UI-Character-InActiveTab / ActiveTab, 3-slice 20 | stretch | 20, 32 high.
+ *   Selected ("disabled") art is anchored 5 higher; text CENTER +2; tabs overlap by 15
+ *   (CharacterFrameTab2 LEFT -> Tab1 RIGHT, x=-15). Width = text + 24 + 2*20
+ *   (PanelTemplates_TabResize). Normal GameFontNormalSmall, selected GameFontHighlightSmall.
+ *   Hover: UI-Character-Tab-Highlight (ADD) from LEFT+10 to RIGHT-10, y+2.
+ * Top tabs: OptionsFrameTabButtonTemplate (gluexml/optionsframetemplates.xml)
+ *   UI-OptionsFrame-{In,}ActiveTab, 24 high, anchored BOTTOMLEFT y-3, text CENTER y-3.
+ */
+.rc-tab-context--vertical {
+  display: flex;
+  gap: calc(8 * var(--rc-px));
+}
+
+.rc-tabs {
+  /* no z-index: a stacking context here would make the ADD highlights blend
+     with nothing and show their black backgrounds. DOM order already puts
+     the tabs over a preceding panel. */
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+.rc-tabs--centered {
+  justify-content: center;
+}
+.rc-tabs--scrollable {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.rc-tab {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(64 * var(--rc-px));
+  margin: 0;
+  padding: 0 calc(32 * var(--rc-px));
+  border: 0;
+  background: none;
+  color: var(--rc-color-normal);
+  font: inherit;
+  font-size: calc(10 * var(--rc-px));
+  text-shadow: var(--rc-shadow);
+  white-space: nowrap;
+  cursor: pointer;
+  /* no isolation: ADD highlights must blend with the frame behind */
+}
+.rc-tab--wrapped {
+  white-space: normal;
+}
+.rc-tabs--full .rc-tab {
+  flex: 1 1 0;
+}
+
+.rc-tab__content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4 * var(--rc-px));
+}
+.rc-tab--icon-top .rc-tab__content { flex-direction: column; }
+.rc-tab--icon-bottom .rc-tab__content { flex-direction: column-reverse; }
+.rc-tab--icon-end .rc-tab__content { flex-direction: row-reverse; }
+.rc-tab__icon {
+  display: inline-flex;
+}
+.rc-tab__icon > :is(img, svg) {
+  width: calc(14 * var(--rc-px));
+  height: calc(14 * var(--rc-px));
+}
+
+/* the tab art */
+.rc-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 0 solid transparent;
+  border-width: 0 calc(20 * var(--rc-px));
+  border-image-repeat: stretch;
+  pointer-events: none;
+}
+
+/* hover highlight (ADD) */
+.rc-tab::after {
+  content: "";
+  position: absolute;
+  left: calc(10 * var(--rc-px));
+  right: calc(10 * var(--rc-px));
+  top: calc(-2 * var(--rc-px));
+  height: calc(32 * var(--rc-px));
+  background: var(--rc-tab-bottom-highlight, none) center / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  pointer-events: none;
+}
+.rc-tab:hover:not([data-active], [data-disabled])::after,
+.rc-tab:focus-visible::after {
+  opacity: 1;
+}
+.rc-tab:hover:not([data-disabled]),
+.rc-tab[data-active] {
+  color: var(--rc-color-highlight);
+}
+
+.rc-tab[data-disabled] {
+  color: var(--rc-color-gray);
+  cursor: default;
+}
+
+/* ---- bottom ---------------------------------------------------------- */
+.rc-tabs--bottom {
+  /* tuck the open tops under the frame's bottom edge */
+  margin-top: calc(-12 * var(--rc-px));
+  padding-left: calc(11 * var(--rc-px));
+}
+.rc-tab--bottom {
+  height: calc(32 * var(--rc-px));
+  padding-bottom: calc(4 * var(--rc-px));
+}
+.rc-tab--bottom + .rc-tab--bottom {
+  margin-left: calc(-15 * var(--rc-px));
+}
+.rc-tab--bottom::before {
+  border-image-source: var(--rc-tab-bottom-inactive);
+  border-image-slice: 0 var(--rc-tab-bottom-inactive-slice-r, 20) 0 var(--rc-tab-bottom-inactive-slice-l, 20) fill;
+}
+.rc-tab--bottom[data-active] {
+  z-index: 1;
+}
+.rc-tab--bottom[data-active]::before {
+  top: calc(-5 * var(--rc-px));
+  bottom: calc(5 * var(--rc-px));
+  border-image-source: var(--rc-tab-bottom-active);
+}
+.rc-tab--bottom[data-active] .rc-tab__content {
+  transform: translateY(calc(-3 * var(--rc-px)));
+}
+
+/* ---- top ------------------------------------------------------------- */
+.rc-tabs--top {
+  margin-bottom: calc(-2 * var(--rc-px));
+  padding-left: calc(8 * var(--rc-px));
+}
+.rc-tab--top {
+  height: calc(24 * var(--rc-px));
+  padding-top: calc(2 * var(--rc-px));
+}
+.rc-tab--top + .rc-tab--top {
+  margin-left: calc(-8 * var(--rc-px));
+}
+.rc-tab--top::before {
+  top: 0;
+  bottom: calc(-3 * var(--rc-px));
+  border-image-source: var(--rc-tab-top-inactive);
+  border-image-slice: 0 var(--rc-tab-top-inactive-slice-r, 20) 0 var(--rc-tab-top-inactive-slice-l, 20) fill;
+}
+.rc-tab--top[data-active] {
+  z-index: 1;
+}
+.rc-tab--top[data-active]::before {
+  border-image-source: var(--rc-tab-top-active);
+}
+.rc-tab--top::after {
+  top: calc(-4 * var(--rc-px));
+  height: calc(28 * var(--rc-px));
+}
+
+/* classic: no OptionsFrame tabs, so flip the character tabs upside down */
+.rc-tab--flipped {
+  height: calc(28 * var(--rc-px));
+}
+.rc-tab--flipped::before {
+  top: 0;
+  bottom: calc(-4 * var(--rc-px));
+  transform: scaleY(-1);
+  border-image-source: var(--rc-tab-bottom-inactive);
+  border-image-slice: 0 20 fill;
+}
+.rc-tab--flipped[data-active]::before {
+  top: calc(-4 * var(--rc-px));
+  bottom: 0;
+  border-image-source: var(--rc-tab-bottom-active);
+}
+.rc-tab--flipped::after {
+  transform: scaleY(-1);
+}
+
+/* fallback before textures load */
+.rc-root:not([data-rc-ready]) .rc-tab::before {
+  border: calc(1 * var(--rc-px)) solid #555;
+  border-bottom: 0;
+  background: #111;
+}
+
+/* ---- vertical: options category list ---------------------------------- */
+.rc-tabs--list {
+  flex-direction: column;
+  align-items: stretch;
+  min-width: calc(140 * var(--rc-px));
+}
+.rc-tab--list {
+  justify-content: flex-start;
+  min-height: calc(18 * var(--rc-px));
+  padding: 0 calc(8 * var(--rc-px));
+  text-align: left;
+}
+.rc-tab--list::before {
+  display: none;
+}
+.rc-tab--list::after {
+  inset: 0;
+  height: auto;
+  background-image: var(--rc-button-quest-highlight, linear-gradient(90deg, rgb(255 209 0 / 0.4), transparent));
+}
+.rc-tab--list[data-active]::after {
+  opacity: 1;
+}
+
+.rc-tab-panel {
+  outline: none;
+}
+.rc-tab-panel[hidden] {
+  display: none;
+}

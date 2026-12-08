@@ -1,0 +1,53 @@
+.rc-skeleton {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background-color: rgb(120 110 150 / 0.18);
+  box-shadow: inset 0 0 0 calc(1 * var(--rc-px)) rgb(0 0 0 / 0.35);
+}
+
+.rc-skeleton--text {
+  height: auto;
+  margin: 0.15em 0;
+  border-radius: calc(2 * var(--rc-px));
+  transform: scale(1, 0.7);
+}
+.rc-skeleton--text:empty::before {
+  content: "\00a0";
+}
+
+.rc-skeleton--rounded { border-radius: calc(4 * var(--rc-px)); }
+.rc-skeleton--circular { border-radius: 50%; }
+
+.rc-skeleton--with-children > * {
+  visibility: hidden;
+}
+.rc-skeleton--with-children {
+  width: fit-content;
+}
+
+.rc-skeleton--pulse {
+  animation: rc-skeleton-pulse 1.6s ease-in-out 0.4s infinite;
+}
+@keyframes rc-skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* wave: a faint arcane shimmer */
+.rc-skeleton--wave::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(180 170 255 / 0.14), transparent);
+  animation: rc-skeleton-wave 1.8s linear 0.4s infinite;
+}
+@keyframes rc-skeleton-wave {
+  60%, 100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-skeleton--pulse,
+  .rc-skeleton--wave::after { animation: none; }
+}

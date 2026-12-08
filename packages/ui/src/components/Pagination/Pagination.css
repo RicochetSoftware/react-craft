@@ -1,0 +1,139 @@
+/*
+ * SpellBookFrame (framexml/spellbookframe.xml): SpellBookPrevPageButton /
+ * SpellBookNextPageButton are 32x32 UI-SpellbookIcon-{Prev,Next}Page-{Up,Down,Disabled}
+ * with UI-Common-MouseHilight (ADD); "Page %d" in GameFontNormal between them.
+ */
+.rc-pagination__list {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--rc-px));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rc-pagination {
+  --pg: 32;
+}
+.rc-pagination--small { --pg: 24; }
+.rc-pagination--large { --pg: 40; }
+
+.rc-pagination__label {
+  min-width: calc(60 * var(--rc-px));
+  padding: 0 calc(6 * var(--rc-px));
+  text-align: center;
+  color: var(--rc-color-normal);
+  white-space: nowrap;
+}
+
+.rc-pagination__arrow,
+.rc-pagination__page {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: calc(var(--pg) * var(--rc-px));
+  height: calc(var(--pg) * var(--rc-px));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent center / 100% 100% no-repeat;
+  color: var(--rc-color-normal);
+  font: inherit;
+  text-shadow: var(--rc-shadow);
+  cursor: pointer;
+}
+
+.rc-pagination__arrow::after,
+.rc-pagination__page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--rc-button-mouse-highlight, none) center / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  pointer-events: none;
+}
+.rc-pagination__arrow:hover:not(:disabled)::after,
+.rc-pagination__page:hover:not(:disabled)::after,
+.rc-pagination__arrow:focus-visible::after,
+.rc-pagination__page:focus-visible::after {
+  opacity: 1;
+}
+
+.rc-pagination__arrow--prev,
+.rc-pagination__arrow--first {
+  background-image: var(--rc-button-prev-up);
+}
+.rc-pagination__arrow--prev:active:not(:disabled),
+.rc-pagination__arrow--first:active:not(:disabled) {
+  background-image: var(--rc-button-prev-down);
+}
+.rc-pagination__arrow--prev:disabled,
+.rc-pagination__arrow--first:disabled {
+  background-image: var(--rc-button-prev-disabled);
+}
+.rc-pagination__arrow--next,
+.rc-pagination__arrow--last {
+  background-image: var(--rc-button-next-up);
+}
+.rc-pagination__arrow--next:active:not(:disabled),
+.rc-pagination__arrow--last:active:not(:disabled) {
+  background-image: var(--rc-button-next-down);
+}
+.rc-pagination__arrow--next:disabled,
+.rc-pagination__arrow--last:disabled {
+  background-image: var(--rc-button-next-disabled);
+}
+/* first/last: the same art with a bar (no dedicated texture in the client) */
+.rc-pagination__arrow--first::before,
+.rc-pagination__arrow--last::before {
+  content: "";
+  position: absolute;
+  top: 32%;
+  bottom: 32%;
+  width: calc(2 * var(--rc-px));
+  background: var(--rc-color-normal);
+  box-shadow: 0 0 1px #000;
+}
+.rc-pagination__arrow--first::before { left: 26%; }
+.rc-pagination__arrow--last::before { right: 26%; }
+.rc-pagination__arrow:disabled {
+  cursor: default;
+}
+.rc-pagination__arrow:disabled::before {
+  background: var(--rc-color-gray);
+}
+
+.rc-root:not([data-rc-ready]) .rc-pagination__arrow {
+  border: calc(1 * var(--rc-px)) solid #8a6d1d;
+  border-radius: calc(4 * var(--rc-px));
+  background: #111;
+}
+
+/* numbered pages: dark square slot with the page number; current page in white with the check-button glow */
+.rc-pagination__page {
+  width: auto;
+  min-width: calc(var(--pg) * 0.75 * var(--rc-px));
+  height: calc(var(--pg) * 0.75 * var(--rc-px));
+  padding: 0 calc(4 * var(--rc-px));
+  border: calc(1 * var(--rc-px)) solid rgb(140 120 70 / 0.8);
+  border-radius: calc(3 * var(--rc-px));
+  background: radial-gradient(circle at 50% 35%, #2a2a2a, #070707);
+  box-shadow: inset 0 0 calc(4 * var(--rc-px)) #000;
+  font-family: var(--rc-font-number);
+  font-size: calc(13 * var(--rc-px));
+}
+.rc-pagination__page[aria-current] {
+  color: var(--rc-color-highlight);
+  border-color: var(--rc-color-normal);
+  box-shadow: inset 0 0 calc(4 * var(--rc-px)) #000, 0 0 calc(5 * var(--rc-px)) rgb(255 209 0 / 0.7);
+}
+.rc-pagination__page:disabled {
+  color: var(--rc-color-gray);
+  cursor: default;
+}
+
+.rc-pagination__ellipsis {
+  color: var(--rc-color-normal);
+  padding: 0 calc(2 * var(--rc-px));
+}

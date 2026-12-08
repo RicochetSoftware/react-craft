@@ -1,0 +1,38 @@
+.rc-popover-positioner {
+  z-index: 1300;
+}
+
+.rc-popover {
+  max-width: calc(320 * var(--rc-px));
+  outline: none;
+  color: var(--rc-color-highlight);
+  text-shadow: var(--rc-shadow);
+  filter: drop-shadow(0 calc(2 * var(--rc-px)) calc(6 * var(--rc-px)) rgb(0 0 0 / 0.6));
+  transform-origin: var(--transform-origin);
+  transition: opacity 0.12s ease-out;
+}
+.rc-popover[data-starting-style],
+.rc-popover[data-ending-style] {
+  opacity: 0;
+}
+
+.rc-popover--tooltip {
+  padding: calc(10 * var(--rc-px)) calc(11 * var(--rc-px));
+  font-size: calc(12 * var(--rc-px));
+}
+.rc-popover--dialog,
+.rc-popover--dark {
+  padding: calc(20 * var(--rc-px)) calc(22 * var(--rc-px));
+}
+
+.rc-popover__title {
+  margin: 0 0 calc(4 * var(--rc-px));
+  font-size: calc(14 * var(--rc-px));
+  font-weight: normal;
+  color: var(--rc-color-highlight);
+}
+.rc-popover--dialog .rc-popover__title,
+.rc-popover--dark .rc-popover__title {
+  color: var(--rc-color-normal);
+  font-size: calc(12 * var(--rc-px));
+}

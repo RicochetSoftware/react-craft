@@ -1,0 +1,127 @@
+.rc-accordion {
+  position: relative;
+  display: block;
+}
+.rc-accordion--outlined {
+  padding: calc(6 * var(--rc-px)) calc(8 * var(--rc-px));
+}
+.rc-accordion + .rc-accordion--outlined {
+  margin-top: calc(4 * var(--rc-px));
+}
+
+/* ---- Summary: quest log title row ---- */
+.rc-accordion-summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--rc-px));
+  width: 100%;
+  min-height: calc(18 * var(--rc-px));
+  padding: calc(1 * var(--rc-px)) calc(4 * var(--rc-px));
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--rc-color-normal);
+  font: inherit;
+  font-size: calc(12 * var(--rc-px));
+  text-align: left;
+  text-shadow: var(--rc-shadow);
+  cursor: pointer;
+}
+.rc-accordion--no-gutters .rc-accordion-summary {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* UI-QuestTitleHighlight, ADD */
+.rc-accordion-summary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--rc-button-quest-highlight) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  pointer-events: none;
+}
+.rc-accordion-summary:hover::after,
+.rc-accordion-summary:focus-visible::after {
+  opacity: 1;
+}
+.rc-accordion-summary:hover,
+.rc-accordion-summary:focus-visible {
+  color: var(--rc-color-highlight);
+}
+.rc-accordion-summary[data-disabled] {
+  color: var(--rc-color-gray);
+  cursor: default;
+}
+.rc-accordion-summary[data-disabled]::after {
+  display: none;
+}
+
+.rc-accordion-summary__content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--rc-px));
+}
+
+/* UI-PlusButton-Up / UI-MinusButton-Up, 16x16 */
+.rc-accordion__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(16 * var(--rc-px));
+  height: calc(16 * var(--rc-px));
+  background: center / 100% 100% no-repeat;
+}
+.rc-accordion__icon--plus { background-image: var(--rc-button-plus-up); }
+.rc-accordion__icon--minus { background-image: var(--rc-button-minus-up); }
+.rc-accordion-summary:active .rc-accordion__icon--plus { background-image: var(--rc-button-plus-down); }
+.rc-accordion-summary:active .rc-accordion__icon--minus { background-image: var(--rc-button-minus-down); }
+.rc-accordion-summary[data-disabled] .rc-accordion__icon {
+  filter: grayscale(1) brightness(0.6);
+}
+.rc-accordion__icon--custom {
+  transition: transform 0.15s ease;
+}
+.rc-accordion-summary[data-panel-open] .rc-accordion__icon--custom {
+  transform: rotate(180deg);
+}
+
+/* before textures load */
+.rc-root:not([data-rc-ready]) .rc-accordion__icon--plus::before { content: "+"; }
+.rc-root:not([data-rc-ready]) .rc-accordion__icon--minus::before { content: "\2212"; }
+
+/* ---- Panel ---- */
+.rc-accordion__panel {
+  height: var(--collapsible-panel-height);
+  overflow: hidden;
+  transition: height 0.18s ease;
+}
+.rc-accordion__panel[data-starting-style],
+.rc-accordion__panel[data-ending-style] {
+  height: 0;
+}
+
+.rc-accordion-details {
+  padding: calc(4 * var(--rc-px)) calc(8 * var(--rc-px)) calc(8 * var(--rc-px)) calc(24 * var(--rc-px));
+  color: var(--rc-color-highlight);
+}
+.rc-accordion--no-gutters .rc-accordion-details {
+  padding-left: calc(20 * var(--rc-px));
+  padding-right: 0;
+}
+
+.rc-accordion-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: calc(8 * var(--rc-px));
+  padding: calc(4 * var(--rc-px)) calc(8 * var(--rc-px)) calc(6 * var(--rc-px));
+}
+.rc-accordion-actions--tight {
+  gap: 0;
+}

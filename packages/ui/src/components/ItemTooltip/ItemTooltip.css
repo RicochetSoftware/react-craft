@@ -1,0 +1,41 @@
+.rc-item-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--rc-px));
+  min-width: calc(180 * var(--rc-px));
+  font-size: calc(12 * var(--rc-px));
+  color: var(--rc-color-highlight);
+  text-shadow: none;
+  line-height: 1.2;
+}
+
+.rc-paper.rc-item-tooltip {
+  display: inline-flex;
+  padding: calc(9 * var(--rc-px)) calc(10 * var(--rc-px));
+  max-width: calc(320 * var(--rc-px));
+}
+
+.rc-item-tooltip__name {
+  font-size: calc(14 * var(--rc-px));
+  margin-bottom: calc(1 * var(--rc-px));
+}
+
+.rc-item-tooltip__line {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(16 * var(--rc-px));
+}
+
+.rc-item-tooltip__right {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.rc-item-tooltip__flavor {
+  color: rgb(255 209 0);
+}
+
+.rc-item-tooltip .rc-money {
+  font-size: calc(12 * var(--rc-px));
+  vertical-align: middle;
+}

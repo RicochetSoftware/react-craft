@@ -1,0 +1,163 @@
+/*
+ * UIPanelButtonTemplate: 3-slice of UI-Panel-Button-{Up,Down,Highlight,Disabled}
+ * cropped to texCoords (0..0.625, 0..0.6875) = 80x22, ends 12 wide.
+ * Highlight is drawn with alphaMode="ADD" -> mix-blend-mode: plus-lighter.
+ */
+.rc-button {
+  --btn-h: 22;
+  --btn-tex: var(--rc-button-panel-up);
+  --btn-slice: var(--rc-button-panel-up-slice-l, 12);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(4 * var(--rc-px));
+  min-width: calc(40 * var(--rc-px));
+  height: calc(var(--btn-h) * var(--rc-px));
+  padding: 0 calc(14 * var(--rc-px));
+  margin: 0;
+  border: 0 solid transparent;
+  border-width: 0 calc(var(--btn-slice) * var(--rc-px));
+  border-image-source: var(--btn-tex);
+  border-image-slice: 0 var(--btn-slice) fill;
+  border-image-repeat: stretch;
+  background: none;
+  color: var(--rc-color-normal);
+  font: inherit;
+  font-size: calc(12 * var(--rc-px));
+  text-shadow: var(--rc-shadow);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Before textures load */
+.rc-root:not([data-rc-ready]) .rc-button--contained,
+.rc-root:not([data-rc-ready]) .rc-button--outlined {
+  border-width: 0;
+  border-radius: calc(4 * var(--rc-px));
+  background: linear-gradient(#8a1010, #4a0505);
+  box-shadow: inset 0 0 0 calc(1 * var(--rc-px)) #6b6b6b;
+}
+
+.rc-button--small { --btn-h: 18; font-size: calc(10 * var(--rc-px)); padding: 0 calc(8 * var(--rc-px)); }
+.rc-button--large { --btn-h: 28; font-size: calc(14 * var(--rc-px)); padding: 0 calc(20 * var(--rc-px)); }
+.rc-button--full { display: flex; width: 100%; }
+
+/* hover: highlight texture in ADD mode, label goes white (HighlightFont) */
+.rc-button::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--btn-slice) * -1 * var(--rc-px));
+  border: 0 solid transparent;
+  border-width: 0 calc(var(--btn-slice) * var(--rc-px));
+  border-image-source: var(--rc-button-panel-highlight);
+  border-image-slice: 0 var(--btn-slice) fill;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rc-button:hover::after,
+.rc-button:focus-visible::after {
+  opacity: 1;
+}
+
+.rc-button:hover,
+.rc-button:focus-visible {
+  color: var(--rc-color-highlight);
+}
+
+.rc-button:active:not([data-disabled]) {
+  --btn-tex: var(--rc-button-panel-down);
+}
+
+/* PushedTextOffset */
+.rc-button:active:not([data-disabled]) > * {
+  transform: translate(calc(1 * var(--rc-px)), calc(1 * var(--rc-px)));
+}
+
+.rc-button[data-disabled] {
+  --btn-tex: var(--rc-button-panel-disabled);
+  color: var(--rc-color-gray);
+  cursor: default;
+}
+
+.rc-button[data-disabled]::after {
+  display: none;
+}
+
+/* Glow: tutorial-style pulse. drop-shadow because nothing can sit beneath a
+ * border-image fill without leaving the button's stacking context. */
+.rc-button--glow {
+  animation: rc-button-glow 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes rc-button-glow {
+  from { filter: drop-shadow(0 0 calc(2 * var(--rc-px)) rgb(255 200 40 / 0.35)); }
+  to { filter: drop-shadow(0 0 calc(7 * var(--rc-px)) rgb(255 200 40 / 0.95)); }
+}
+
+/* outlined -> the thin silver tooltip edge with a dark fill, as on OptionsBox frames */
+.rc-button--outlined {
+  --btn-edge: var(--rc-backdrop-tooltip-edge-size, 16);
+  border-width: calc(var(--btn-edge) * 0.5 * var(--rc-px));
+  border-image-source: var(--rc-backdrop-tooltip-edge);
+  border-image-slice: var(--rc-backdrop-tooltip-edge-src, 16);
+  border-image-repeat: round;
+  background: rgb(0 0 0 / 0.55);
+  background-clip: padding-box;
+  padding: 0 calc(8 * var(--rc-px));
+}
+.rc-button--outlined::after {
+  inset: 0;
+  border: 0;
+  border-image: none;
+  background-image: var(--rc-button-quest-highlight);
+  background-size: 100% 100%;
+  opacity: 0;
+}
+.rc-button--outlined:active:not([data-disabled]) {
+  background: rgb(0 0 0 / 0.8);
+}
+.rc-button--outlined[data-disabled] {
+  border-image-source: var(--rc-backdrop-tooltip-edge);
+  opacity: 0.6;
+}
+
+/* text -> no art, quest-title style highlight on hover */
+.rc-button--text {
+  border-width: 0;
+  border-image: none;
+  padding: 0 calc(6 * var(--rc-px));
+}
+.rc-button--text::after {
+  inset: 0;
+  border: 0;
+  border-image: none;
+  background-image: var(--rc-button-quest-highlight);
+  background-size: 100% 100%;
+}
+.rc-button--text[data-disabled] {
+  border-image: none;
+}
+
+.rc-button__label {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rc-button__icon {
+  display: inline-flex;
+  position: relative;
+  z-index: 1;
+}
+.rc-button__icon > :is(img, svg) {
+  width: 1.2em;
+  height: 1.2em;
+}

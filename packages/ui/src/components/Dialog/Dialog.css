@@ -1,0 +1,199 @@
+.rc-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background: rgb(0 0 0 / 0.55);
+  transition: opacity 0.15s ease;
+}
+.rc-dialog-backdrop[data-starting-style],
+.rc-dialog-backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.rc-dialog-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: calc(32 * var(--rc-px));
+  /* the popup's header plate sticks out above the border */
+  padding-top: calc(48 * var(--rc-px));
+}
+.rc-dialog-viewport--full {
+  padding: 0;
+}
+
+.rc-dialog {
+  /* StaticPopupTemplate is 320 wide, 72 minimum high */
+  min-width: calc(320 * var(--rc-px));
+  min-height: calc(72 * var(--rc-px));
+  max-width: calc(100vw - 64 * var(--rc-px));
+  padding: calc(18 * var(--rc-px)) calc(22 * var(--rc-px)) calc(18 * var(--rc-px));
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--rc-px));
+  color: var(--rc-color-highlight);
+  outline: none;
+  filter: drop-shadow(0 calc(4 * var(--rc-px)) calc(12 * var(--rc-px)) rgb(0 0 0 / 0.7));
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+.rc-dialog[data-starting-style],
+.rc-dialog[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.rc-dialog--xs { max-width: min(calc(320 * var(--rc-px)), calc(100vw - 64 * var(--rc-px))); }
+.rc-dialog--sm { max-width: min(calc(480 * var(--rc-px)), calc(100vw - 64 * var(--rc-px))); }
+.rc-dialog--md { max-width: min(calc(720 * var(--rc-px)), calc(100vw - 64 * var(--rc-px))); }
+.rc-dialog--lg { max-width: min(calc(960 * var(--rc-px)), calc(100vw - 64 * var(--rc-px))); }
+.rc-dialog--xl { max-width: min(calc(1200 * var(--rc-px)), calc(100vw - 64 * var(--rc-px))); }
+.rc-dialog--xs { min-width: 0; }
+.rc-dialog--full-width { width: 100%; }
+.rc-dialog--full-screen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  min-height: 0;
+}
+
+/* Header plate present: leave room below the plate */
+.rc-dialog:has(> .rc-dialog-title--header) {
+  padding-top: calc(30 * var(--rc-px));
+}
+
+.rc-dialog__close {
+  position: absolute;
+  /* UIPanelDialogTemplate: TOPRIGHT, (2, 1) relative to its inner frame */
+  top: calc(2 * var(--rc-px));
+  right: calc(2 * var(--rc-px));
+  z-index: 2;
+}
+
+/* ---- Title ---- */
+.rc-dialog-title {
+  margin: 0;
+  font-weight: normal;
+  font-size: calc(12 * var(--rc-px));
+  color: var(--rc-color-normal);
+}
+
+.rc-dialog-title--plain {
+  text-align: center;
+  font-size: calc(14 * var(--rc-px));
+}
+
+/*
+ * UI-DialogBox-Header: 256x64, visible plate at x 59..196, y 1..39.
+ * Draw it with a fill-only border-image so the middle stretches to fit the
+ * title while the rounded ends stay 1:1 (slices at x=75 and x=180).
+ */
+.rc-dialog-title--header {
+  position: absolute;
+  top: calc(-12 * var(--rc-px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.rc-dialog-title__plate {
+  display: block;
+  min-width: calc(256 * var(--rc-px));
+  height: calc(64 * var(--rc-px));
+  /* text sits 14 units below the header's top (GameMenuFrame title anchor) */
+  padding-top: calc(13 * var(--rc-px));
+  border: 0 solid transparent;
+  border-width: 0 calc(76 * var(--rc-px)) 0 calc(75 * var(--rc-px));
+  border-image-source: var(--rc-dialog-header);
+  border-image-slice: 0 76 0 75 fill;
+  border-image-repeat: stretch;
+  /* the border shrinks the content box; keep the text centred over the plate */
+  padding-left: calc(3 * var(--rc-px));
+  padding-right: calc(3 * var(--rc-px));
+  text-align: center;
+  color: var(--rc-color-normal);
+  font-size: calc(12 * var(--rc-px));
+  line-height: calc(14 * var(--rc-px));
+}
+
+.rc-root:not([data-rc-ready]) .rc-dialog-title__plate {
+  border-width: 0;
+  height: auto;
+  padding: calc(4 * var(--rc-px)) calc(16 * var(--rc-px));
+  background: #111;
+  outline: calc(1 * var(--rc-px)) solid #777;
+}
+
+/* ---- Content ---- */
+.rc-dialog-content {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: calc(2 * var(--rc-px)) calc(4 * var(--rc-px));
+}
+
+/*
+ * UI-DialogBox-Divider: 256x32, the rule occupies (0,0)-(193,16). Crop it with
+ * a fill-only border-image and stretch across the content's top and bottom.
+ */
+.rc-dialog-content--dividers {
+  position: relative;
+  padding-top: calc(16 * var(--rc-px));
+  padding-bottom: calc(16 * var(--rc-px));
+}
+.rc-dialog-content--dividers::before,
+.rc-dialog-content--dividers::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(12 * var(--rc-px));
+  border: 0 solid transparent;
+  border-image: var(--rc-dialog-divider) 0 63 16 0 fill / 0 stretch;
+  pointer-events: none;
+}
+.rc-dialog-content--dividers::before { top: 0; }
+.rc-dialog-content--dividers::after { bottom: 0; }
+.rc-root:not([data-rc-ready]) .rc-dialog-content--dividers::before,
+.rc-root:not([data-rc-ready]) .rc-dialog-content--dividers::after {
+  height: calc(1 * var(--rc-px));
+  background: #666;
+}
+
+.rc-dialog-text {
+  margin: 0;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ---- Actions: StaticPopup buttons sit centred along the bottom ---- */
+.rc-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(10 * var(--rc-px));
+  padding-top: calc(2 * var(--rc-px));
+}
+.rc-dialog-actions--center { justify-content: center; }
+.rc-dialog-actions--right { justify-content: flex-end; }
+.rc-dialog-actions--left { justify-content: flex-start; }
+.rc-dialog-actions--space-between { justify-content: space-between; }
+.rc-dialog-actions--tight { gap: 0; }
+.rc-dialog-actions > .rc-button {
+  min-width: calc(128 * var(--rc-px));
+}
+
+/* Classic has no UI-DialogBox-Background-Dark; its recipe falls back to the grey
+ * tooltip background, so darken the regular dialog background instead. */
+.rc-theme-classic :is(.rc-dialog, .rc-drawer).rc-bd--dark::before,
+.rc-theme-classic:is(.rc-dialog, .rc-drawer).rc-bd--dark::before {
+  background-image: var(--rc-backdrop-dialog-bg);
+  background-color: rgb(0 0 0 / 0.55);
+}

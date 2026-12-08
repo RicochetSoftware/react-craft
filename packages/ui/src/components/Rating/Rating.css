@@ -1,0 +1,68 @@
+.rc-rating {
+  --rt-size: 18;
+  position: relative;
+  display: inline-flex;
+  gap: calc(1 * var(--rc-px));
+  vertical-align: middle;
+  cursor: pointer;
+}
+.rc-rating--small { --rt-size: 13; }
+.rc-rating--large { --rt-size: 26; }
+.rc-rating--readonly { cursor: default; }
+.rc-rating--disabled {
+  cursor: default;
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+/* star = dark rim layer + gold fill layer clipped to --fill from the left */
+.rc-rating__star {
+  position: relative;
+  width: calc(var(--rt-size) * var(--rc-px));
+  height: calc(var(--rt-size) * var(--rc-px));
+  clip-path: polygon(50% 2%, 62% 37%, 98% 37%, 69% 59%, 80% 95%, 50% 73%, 20% 95%, 31% 59%, 2% 37%, 38% 37%);
+  background: radial-gradient(circle at 50% 45%, rgb(70 60 40), rgb(25 20 12));
+  filter: drop-shadow(0 0 calc(1 * var(--rc-px)) #000);
+  transition: transform 80ms;
+}
+
+.rc-rating__star::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: var(--fill);
+  background:
+    radial-gradient(circle at 50% 30%, rgb(255 246 190), transparent 55%),
+    linear-gradient(180deg, rgb(255 225 70), rgb(255 170 0) 55%, rgb(180 100 0));
+}
+
+/* inner bevel so empty stars read as sockets */
+.rc-rating__star::after {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  clip-path: inherit;
+  background: rgb(255 255 255 / 0.06);
+}
+
+.rc-rating__star--hover {
+  transform: scale(1.15);
+}
+
+.rc-rating__inputs {
+  position: absolute;
+  inset: 0;
+}
+.rc-rating__hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  cursor: inherit;
+}
+/* half-star labels sit on top of whole-star ones */
+.rc-rating__hit--half { z-index: 1; }
+
+.rc-rating:has(input:focus-visible) {
+  border-radius: calc(3 * var(--rc-px));
+  box-shadow: var(--rc-focus-ring);
+}

@@ -1,0 +1,140 @@
+.rc-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.rc-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(11 * var(--rc-px));
+  color: var(--rc-color-highlight);
+}
+
+/* Header: WhoFrameColumnHeaderTemplate, a 3-slice of WhoFrame-ColumnTabs
+ * (left 5, right 4, 24 tall). Text GameFontHighlightSmall at LEFT +8. */
+.rc-table-cell--head {
+  height: calc(var(--rc-table-column-header-disp-y, 24) * var(--rc-px));
+  padding: 0 calc(6 * var(--rc-px)) calc(2 * var(--rc-px)) calc(4 * var(--rc-px));
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0 calc(var(--rc-table-column-header-disp-r, 4) * var(--rc-px)) 0
+    calc(var(--rc-table-column-header-disp-l, 5) * var(--rc-px));
+  border-image-source: var(--rc-table-column-header);
+  border-image-slice: 0 var(--rc-table-column-header-slice-r, 4) 0 var(--rc-table-column-header-slice-l, 5) fill;
+  border-image-repeat: stretch;
+  font-weight: normal;
+  font-size: calc(10 * var(--rc-px));
+  color: var(--rc-color-highlight);
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: middle;
+  position: relative;
+}
+.rc-root:not([data-rc-ready]) .rc-table-cell--head {
+  border: 0;
+  background: linear-gradient(#2e2e3a, #15151c);
+  box-shadow: inset 0 0 0 calc(1 * var(--rc-px)) #555;
+}
+
+/* HighlightTexture: UI-Character-Tab-Highlight, ADD, on sortable headers */
+.rc-table-cell--head:has(.rc-table-sort-label:hover)::after {
+  content: "";
+  position: absolute;
+  inset: calc(-5 * var(--rc-px)) calc(-2 * var(--rc-px)) calc(-7 * var(--rc-px));
+  background: var(--rc-table-column-highlight) center / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+}
+
+.rc-table-cell--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.rc-table-cell--body,
+.rc-table-cell--footer {
+  padding: calc(4 * var(--rc-px)) calc(9 * var(--rc-px));
+  border-bottom: calc(1 * var(--rc-px)) solid rgb(255 255 255 / 0.06);
+  vertical-align: middle;
+}
+.rc-table-cell--footer {
+  color: var(--rc-color-normal);
+}
+
+.rc-table--small .rc-table-cell--body,
+.rc-table-cell--small.rc-table-cell--body {
+  padding-top: calc(1 * var(--rc-px));
+  padding-bottom: calc(1 * var(--rc-px));
+}
+
+.rc-table-cell--pad-none { padding: 0; }
+.rc-table-cell--pad-checkbox { width: calc(36 * var(--rc-px)); padding: 0 0 0 calc(4 * var(--rc-px)); }
+.rc-table-cell--left { text-align: left; }
+.rc-table-cell--center { text-align: center; }
+.rc-table-cell--right { text-align: right; }
+.rc-table-cell--justify { text-align: justify; }
+
+/* Rows: quest-title highlight like the Who / AH lists */
+.rc-table-row {
+  position: relative;
+}
+.rc-table-body .rc-table-row--hover:hover,
+.rc-table-body .rc-table-row[data-selected] {
+  background: var(--rc-button-quest-highlight) center / 100% 100% no-repeat, rgb(255 209 0 / 0.04);
+}
+.rc-table-body .rc-table-row[data-selected] {
+  background-color: rgb(255 209 0 / 0.1);
+}
+.rc-root:not([data-rc-ready]) .rc-table-body .rc-table-row--hover:hover {
+  background: rgb(255 209 0 / 0.1);
+}
+.rc-table-body .rc-table-row[data-selected] > .rc-table-cell {
+  color: var(--rc-color-highlight);
+}
+
+/* --- TableSortLabel ------------------------------------------------------ */
+.rc-table-sort-label {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(3 * var(--rc-px));
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-shadow: inherit;
+  cursor: pointer;
+}
+.rc-table-sort-label[data-active] {
+  color: var(--rc-color-normal);
+}
+.rc-table-sort-label:focus-visible {
+  outline: none;
+  box-shadow: var(--rc-focus-ring);
+}
+
+/* UI-SortArrow: 16x8 texture, arrow in texCoords 0..0.5625 (9x8), points down */
+.rc-table-sort-label__icon {
+  width: calc(9 * var(--rc-px));
+  height: calc(8 * var(--rc-px));
+  background: var(--rc-list-sort-arrow) left center / calc(16 * var(--rc-px)) 100% no-repeat;
+  opacity: 0;
+  transition: opacity 100ms ease, transform 150ms ease;
+}
+.rc-root:not([data-rc-ready]) .rc-table-sort-label__icon {
+  background: none;
+  border-left: calc(4.5 * var(--rc-px)) solid transparent;
+  border-right: calc(4.5 * var(--rc-px)) solid transparent;
+  border-top: calc(6 * var(--rc-px)) solid var(--rc-color-normal);
+}
+.rc-table-sort-label:hover .rc-table-sort-label__icon {
+  opacity: 0.5;
+}
+.rc-table-sort-label[data-active] .rc-table-sort-label__icon {
+  opacity: 1;
+}
+.rc-table-sort-label--asc .rc-table-sort-label__icon {
+  transform: rotate(180deg);
+}

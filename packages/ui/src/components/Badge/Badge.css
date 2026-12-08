@@ -1,0 +1,83 @@
+.rc-badge {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.rc-badge__badge {
+  --badge-color: var(--rc-color-highlight);
+  position: absolute;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--rc-font-number);
+  font-size: calc(14 * var(--rc-px));
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--badge-color);
+  pointer-events: none;
+  transition: transform 150ms ease;
+}
+
+/* standard: NumberFontNormal, outlined, tucked inside the corner (ItemButton Count -5, 2) */
+.rc-badge__badge--standard {
+  text-shadow:
+    calc(-1 * var(--rc-px)) 0 0 #000, calc(1 * var(--rc-px)) 0 0 #000,
+    0 calc(-1 * var(--rc-px)) 0 #000, 0 calc(1 * var(--rc-px)) 0 #000;
+}
+.rc-badge__badge--standard.rc-badge__badge--bottom-right { right: calc(4 * var(--rc-px)); bottom: calc(2 * var(--rc-px)); }
+.rc-badge__badge--standard.rc-badge__badge--bottom-left { left: calc(4 * var(--rc-px)); bottom: calc(2 * var(--rc-px)); }
+.rc-badge__badge--standard.rc-badge__badge--top-right { right: calc(4 * var(--rc-px)); top: calc(3 * var(--rc-px)); }
+.rc-badge__badge--standard.rc-badge__badge--top-left { left: calc(4 * var(--rc-px)); top: calc(3 * var(--rc-px)); }
+
+/* pill: dark gem with gold rim, centered on the corner like MUI */
+.rc-badge__badge--pill {
+  min-width: calc(18 * var(--rc-px));
+  height: calc(18 * var(--rc-px));
+  padding: 0 calc(5 * var(--rc-px));
+  font-size: calc(12 * var(--rc-px));
+  border-radius: calc(9 * var(--rc-px));
+  background: radial-gradient(circle at 40% 30%, #5a1010, #1a0303 75%);
+  box-shadow:
+    0 0 0 calc(1 * var(--rc-px)) #000,
+    0 0 0 calc(2 * var(--rc-px)) rgb(201 165 70),
+    0 calc(1 * var(--rc-px)) calc(3 * var(--rc-px)) rgb(0 0 0 / 0.8);
+  text-shadow: 0 calc(1 * var(--rc-px)) 0 #000;
+}
+
+/* dot: tiny glowing gem */
+.rc-badge__badge--dot {
+  --badge-color: var(--rc-color-normal);
+  width: calc(8 * var(--rc-px));
+  height: calc(8 * var(--rc-px));
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff8, var(--badge-color) 45%, #000 120%);
+  box-shadow:
+    0 0 0 calc(1 * var(--rc-px)) #000,
+    0 0 calc(5 * var(--rc-px)) var(--badge-color);
+}
+
+.rc-badge__badge--pill,
+.rc-badge__badge--dot {
+  transform: translate(50%, -50%);
+}
+.rc-badge__badge--pill.rc-badge__badge--top-right,
+.rc-badge__badge--dot.rc-badge__badge--top-right { top: 0; right: 0; transform: translate(50%, -50%); }
+.rc-badge__badge--pill.rc-badge__badge--top-left,
+.rc-badge__badge--dot.rc-badge__badge--top-left { top: 0; left: 0; transform: translate(-50%, -50%); }
+.rc-badge__badge--pill.rc-badge__badge--bottom-right,
+.rc-badge__badge--dot.rc-badge__badge--bottom-right { bottom: 0; right: 0; transform: translate(50%, 50%); }
+.rc-badge__badge--pill.rc-badge__badge--bottom-left,
+.rc-badge__badge--dot.rc-badge__badge--bottom-left { bottom: 0; left: 0; transform: translate(-50%, 50%); }
+
+.rc-badge__badge--invisible {
+  transform: scale(0) !important;
+}
+
+.rc-badge__badge--standalone {
+  position: relative;
+  inset: auto !important;
+  transform: none;
+}

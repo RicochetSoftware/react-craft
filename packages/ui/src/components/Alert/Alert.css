@@ -1,0 +1,83 @@
+.rc-alert {
+  --alert-color: var(--rc-color-highlight);
+  display: flex;
+  align-items: flex-start;
+  gap: calc(10 * var(--rc-px));
+  padding: calc(10 * var(--rc-px)) calc(12 * var(--rc-px));
+  color: var(--alert-color);
+  line-height: 1.4;
+}
+.rc-alert--filled {
+  padding: calc(18 * var(--rc-px)) calc(20 * var(--rc-px));
+  align-items: center;
+}
+
+.rc-alert--error { --alert-color: var(--rc-color-red); --alert-title: var(--rc-color-red); }
+.rc-alert--warning { --alert-color: var(--rc-color-normal); --alert-title: var(--rc-color-normal); }
+.rc-alert--info { --alert-color: var(--rc-color-highlight); --alert-title: var(--rc-color-normal); }
+.rc-alert--success { --alert-color: var(--rc-color-green); --alert-title: var(--rc-color-green); }
+
+.rc-alert__message {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: calc(2 * var(--rc-px));
+}
+
+.rc-alert-title {
+  color: var(--alert-title, var(--rc-color-normal));
+  font-size: calc(14 * var(--rc-px));
+  margin-bottom: calc(3 * var(--rc-px));
+}
+
+.rc-alert__action {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--rc-px));
+  margin: calc(-4 * var(--rc-px)) calc(-6 * var(--rc-px)) calc(-4 * var(--rc-px)) 0;
+}
+.rc-alert--filled .rc-alert__action {
+  margin: 0;
+}
+
+.rc-alert__close {
+  width: calc(26 * var(--rc-px));
+  height: calc(26 * var(--rc-px));
+}
+
+/*
+ * Icons. DialogAlertIcon is 64x64 with the triangle at (11,16)-(52,48); the
+ * StaticPopup draws it at 48x48. Size it so the triangle is ~24 units wide.
+ */
+.rc-alert__icon {
+  flex: none;
+  width: calc(20 * var(--rc-px));
+  height: calc(20 * var(--rc-px));
+  background: center / contain no-repeat;
+}
+.rc-alert--filled .rc-alert__icon {
+  width: calc(36 * var(--rc-px));
+  height: calc(36 * var(--rc-px));
+}
+.rc-alert__icon--warning,
+.rc-alert__icon--error {
+  background-image: var(--rc-icon-alert);
+  background-size: 160%;
+}
+.rc-alert__icon--error {
+  filter: hue-rotate(-50deg) saturate(1.6);
+}
+.rc-alert__icon--success {
+  background-image: var(--rc-checkbox-check);
+  background-size: 130%;
+}
+.rc-alert__icon--info {
+  background-image: var(--rc-icon-question);
+  border-radius: calc(3 * var(--rc-px));
+  box-shadow: 0 0 0 calc(1 * var(--rc-px)) rgb(0 0 0 / 0.8);
+}
+
+/* before textures load */
+.rc-root:not([data-rc-ready]) .rc-alert__icon {
+  border-radius: 50%;
+  background: var(--alert-color);
+}

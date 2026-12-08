@@ -1,0 +1,187 @@
+/*
+ * UIDropDownMenuTemplate (framexml/uidropdownmenutemplates.xml)
+ *  Left/Middle/Right of Glues\CharacterCreate\CharacterCreate-LabelFrame (25 | stretch | 25, 64 tall)
+ *  anchored 17 above the 32-tall frame; the visible frame band is ~y 18..46 and
+ *  x 16..112 of the 128x64 strip, so the art overhangs the element on every side.
+ *  Button: 24x24 UI-ChatIcon-ScrollDown-{Up,Down,Disabled} + UI-Common-MouseHilight (ADD).
+ *  Text: GameFontHighlightSmall.
+ */
+.rc-select-root {
+  display: inline-flex;
+  flex-direction: column;
+  gap: calc(4 * var(--rc-px));
+  vertical-align: top;
+}
+.rc-select-root--full {
+  display: flex;
+}
+
+.rc-select-label {
+  color: var(--rc-color-normal);
+  font-size: calc(10 * var(--rc-px));
+  padding-left: calc(2 * var(--rc-px));
+}
+
+.rc-select {
+  --sel-h: 28;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: calc(140 * var(--rc-px));
+  max-width: 100%;
+  height: calc(var(--sel-h) * var(--rc-px));
+  margin: 0;
+  padding: 0 calc(28 * var(--rc-px)) 0 calc(9 * var(--rc-px));
+  border: 0;
+  background: none;
+  color: var(--rc-color-highlight);
+  font: inherit;
+  font-size: calc(10 * var(--rc-px));
+  text-align: left;
+  text-shadow: var(--rc-shadow);
+  cursor: pointer;
+  isolation: isolate;
+  outline: none;
+}
+.rc-select-root--full .rc-select {
+  width: 100%;
+}
+
+.rc-select--small {
+  --sel-h: 24;
+}
+
+.rc-select::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-18 * var(--rc-px)) calc(-16 * var(--rc-px));
+  border: 0 solid transparent;
+  border-width: 0 calc(var(--rc-dropdown-frame-disp-r, 25) * var(--rc-px)) 0
+    calc(var(--rc-dropdown-frame-disp-l, 25) * var(--rc-px));
+  border-image-source: var(--rc-dropdown-frame);
+  border-image-slice: 0 var(--rc-dropdown-frame-slice-r, 25) 0 var(--rc-dropdown-frame-slice-l, 25) fill;
+  border-image-repeat: stretch;
+  pointer-events: none;
+}
+.rc-select--small::before {
+  inset: calc(-15 * var(--rc-px)) calc(-14 * var(--rc-px));
+}
+
+.rc-root:not([data-rc-ready]) .rc-select::before,
+.rc-select-fallback .rc-select::before {
+  inset: 0;
+  border: calc(1 * var(--rc-px)) solid #666;
+  border-radius: calc(3 * var(--rc-px));
+  background: linear-gradient(#1a1a1a, #050505);
+}
+
+.rc-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.rc-select__value[data-placeholder],
+.rc-select__placeholder {
+  color: var(--rc-color-gray);
+}
+
+/* the round arrow button */
+.rc-select__button {
+  position: absolute;
+  right: calc(1 * var(--rc-px));
+  top: 50%;
+  width: calc(24 * var(--rc-px));
+  height: calc(24 * var(--rc-px));
+  margin-top: calc(-12 * var(--rc-px));
+  background: var(--rc-dropdown-arrow-up, none) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.rc-root:not([data-rc-ready]) .rc-select__button::before {
+  content: "▾";
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--rc-color-normal);
+}
+.rc-select__button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--rc-button-mouse-highlight, none) center / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+}
+.rc-select:hover .rc-select__button::after,
+.rc-select:focus-visible .rc-select__button::after,
+.rc-select-native:hover .rc-select__button::after,
+.rc-select-native:focus-within .rc-select__button::after {
+  opacity: 1;
+}
+.rc-select:active .rc-select__button,
+.rc-select[data-popup-open] .rc-select__button {
+  background-image: var(--rc-dropdown-arrow-down, var(--rc-dropdown-arrow-up));
+}
+
+.rc-select:focus-visible::before {
+  filter: drop-shadow(0 0 calc(3 * var(--rc-px)) rgb(255 209 0 / 0.8));
+}
+
+.rc-select[data-disabled],
+.rc-select:disabled,
+.rc-select-native--disabled {
+  color: var(--rc-color-gray);
+  cursor: default;
+}
+.rc-select[data-disabled] .rc-select__button,
+.rc-select-native--disabled .rc-select__button {
+  background-image: var(--rc-dropdown-arrow-disabled, var(--rc-dropdown-arrow-up));
+}
+.rc-select[data-disabled] .rc-select__button::after,
+.rc-select-native--disabled .rc-select__button::after {
+  display: none;
+}
+
+/* popup list (shares the Menu look) */
+.rc-select-popup {
+  min-width: calc(var(--anchor-width, 0px) + 20 * var(--rc-px));
+}
+
+/* ---- NativeSelect ------------------------------------------------------ */
+.rc-select-native {
+  padding: 0;
+  cursor: pointer;
+}
+.rc-select-native > select {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 calc(28 * var(--rc-px)) 0 calc(9 * var(--rc-px));
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+  cursor: inherit;
+  outline: none;
+}
+.rc-select-native > select:focus-visible {
+  text-decoration: underline;
+}
+.rc-select-native option {
+  background: rgb(10 10 25);
+  color: #fff;
+}
+
+/* Base UI's default icon glyph (a text node): the texture replaces it */
+.rc-select__button {
+  font-size: 0;
+  color: transparent;
+  text-shadow: none;
+}

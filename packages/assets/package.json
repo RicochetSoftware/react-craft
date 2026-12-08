@@ -1,0 +1,29 @@
+{
+  "name": "@react-craft/assets",
+  "version": "0.1.0",
+  "description": "Extract react-craft UI textures and fonts from your own World of Warcraft client, for personal use.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "react-craft-assets": "./bin/react-craft-assets.mjs"
+  },
+  "exports": {
+    ".": "./src/build.mjs"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@wowserhq/format": "0.28.0",
+    "@wowserhq/stormjs": "0.4.1",
+    "@xmldom/xmldom": "0.9.12",
+    "pngjs": "7.0.0"
+  }
+}

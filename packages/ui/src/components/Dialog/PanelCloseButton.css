@@ -1,0 +1,38 @@
+/* UIPanelCloseButton: 32x32, art bbox (6,7)-(25,25) */
+.rc-close {
+  position: relative;
+  width: calc(32 * var(--rc-px));
+  height: calc(32 * var(--rc-px));
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: var(--rc-button-close-up) center / 100% 100% no-repeat;
+  cursor: pointer;
+  flex: none;
+}
+/* before textures load: a plain X */
+.rc-root:not([data-rc-ready]) .rc-close::before {
+  content: "\00d7";
+  color: var(--rc-color-normal);
+  font-size: calc(20 * var(--rc-px));
+  line-height: 1;
+}
+.rc-close:active {
+  background-image: var(--rc-button-close-down);
+}
+.rc-close::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--rc-button-close-highlight) center / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  pointer-events: none;
+}
+.rc-close:hover::after,
+.rc-close:focus-visible::after {
+  opacity: 1;
+}
+.rc-close:focus-visible {
+  border-radius: 30%;
+}

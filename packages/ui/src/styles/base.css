@@ -1,0 +1,247 @@
+/*
+ * react-craft base layer.
+ *
+ * Units: every length is expressed in WoW UI units times --rc-px, so the whole
+ * kit scales together via <ThemeProvider scale>. Texture URLs and metrics come
+ * from CSS variables generated from theme.json (see theme/cssVars.ts); each
+ * var() has a fallback so components still render before textures load or
+ * when an era lacks a texture.
+ */
+
+.rc-root {
+  --rc-px: calc(var(--rc-scale, 1.25) * 1px);
+
+  /* FrameXML constants.lua */
+  --rc-color-normal: rgb(255 209 0);      /* NORMAL_FONT_COLOR */
+  --rc-color-highlight: rgb(255 255 255); /* HIGHLIGHT_FONT_COLOR */
+  --rc-color-red: rgb(255 26 26);         /* RED_FONT_COLOR */
+  --rc-color-green: rgb(26 255 26);       /* GREEN_FONT_COLOR */
+  --rc-color-gray: rgb(128 128 128);      /* GRAY_FONT_COLOR */
+  --rc-color-yellow: rgb(255 255 0);
+  --rc-color-orange: rgb(255 128 64);
+  --rc-color-blue: rgb(0 112 221);
+  --rc-color-parchment-text: rgb(46 31 15);
+  --rc-tooltip-bg: rgb(23 23 48);         /* TOOLTIP_DEFAULT_BACKGROUND_COLOR */
+
+  /* item quality (ITEM_QUALITY_COLORS) */
+  --rc-quality-poor: #9d9d9d;
+  --rc-quality-common: #ffffff;
+  --rc-quality-uncommon: #1eff00;
+  --rc-quality-rare: #0070dd;
+  --rc-quality-epic: #a335ee;
+  --rc-quality-legendary: #ff8000;
+  --rc-quality-artifact: #e6cc80;
+  --rc-quality-heirloom: #e6cc80;
+
+  /* RAID_CLASS_COLORS */
+  --rc-class-deathknight: #c41f3b;
+  --rc-class-druid: #ff7d0a;
+  --rc-class-hunter: #abd473;
+  --rc-class-mage: #69ccf0;
+  --rc-class-paladin: #f58cba;
+  --rc-class-priest: #ffffff;
+  --rc-class-rogue: #fff569;
+  --rc-class-shaman: #0070de;
+  --rc-class-warlock: #9482c9;
+  --rc-class-warrior: #c79c6e;
+
+  /* power bar colors (PowerBarColor) */
+  --rc-power-health: rgb(0 255 0);
+  --rc-power-mana: rgb(0 0 255);
+  --rc-power-rage: rgb(255 0 0);
+  --rc-power-energy: rgb(255 255 0);
+  --rc-power-focus: rgb(255 128 64);
+  --rc-power-runic: rgb(0 209 255);
+  --rc-power-cast: rgb(255 178 0);
+  --rc-power-channel: rgb(0 255 0);
+  --rc-power-xp: rgb(148 0 140);
+  --rc-power-rested: rgb(0 99 224);
+
+  --rc-font-body: "rc-wotlk-frizqt", "rc-classic-frizqt", "Friz Quadrata", Georgia, serif;
+  --rc-font-number: "rc-wotlk-arialn", "rc-classic-arialn", "Arial Narrow", Arial, sans-serif;
+  --rc-font-title: "rc-wotlk-morpheus", "rc-classic-morpheus", Georgia, serif;
+  --rc-shadow: calc(1 * var(--rc-px)) calc(1 * var(--rc-px)) 0 #000;
+
+  --rc-focus-ring: 0 0 0 calc(1 * var(--rc-px)) rgb(255 209 0 / 0.9), 0 0 calc(6 * var(--rc-px)) rgb(255 209 0 / 0.6);
+
+  font-family: var(--rc-font-body);
+  font-size: calc(12 * var(--rc-px));
+  color: var(--rc-color-highlight);
+  text-shadow: var(--rc-shadow);
+  line-height: 1.25;
+}
+
+.rc-root *,
+.rc-root *::before,
+.rc-root *::after {
+  box-sizing: border-box;
+}
+
+.rc-root ::selection {
+  background: rgb(255 209 0 / 0.35);
+}
+
+/* Portaled popups get the theme class but no layout wrapper. */
+.rc-root:where([data-rc-portal]) {
+  display: contents;
+}
+
+/* ---------------------------------------------------------------------------
+ * Backdrop: WoW's Frame:SetBackdrop() as CSS.
+ *  ::before  bgFile, tiled, inset by BackgroundInsets
+ *  ::after   edgeFile 9-slice via border-image, edgeSize wide
+ * Variants set the --bd-* inputs from the theme's generated variables.
+ * ------------------------------------------------------------------------- */
+
+.rc-bd {
+  position: relative;
+  isolation: isolate;
+  --bd-edge-img: none;
+  --bd-bg: none;
+  --bd-edge: 16;
+  --bd-edge-src: 16;
+  --bd-tile: 16;
+  --bd-il: 5;
+  --bd-ir: 5;
+  --bd-it: 5;
+  --bd-ib: 5;
+  --bd-color: transparent;
+  --bd-fallback-border: rgb(160 160 160 / 0.7);
+}
+
+.rc-bd::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--bd-it) * var(--rc-px)) calc(var(--bd-ir) * var(--rc-px)) calc(var(--bd-ib) * var(--rc-px))
+    calc(var(--bd-il) * var(--rc-px));
+  background-color: var(--bd-color);
+  background-image: var(--bd-bg);
+  background-size: calc(var(--bd-tile) * var(--rc-px)) calc(var(--bd-tile) * var(--rc-px));
+  background-repeat: repeat;
+  pointer-events: none;
+}
+
+.rc-bd::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-style: solid;
+  border-color: var(--bd-fallback-border);
+  border-width: calc(var(--bd-edge) * var(--rc-px));
+  border-image-source: var(--bd-edge-img);
+  border-image-slice: var(--bd-edge-src);
+  border-image-repeat: round;
+  pointer-events: none;
+}
+
+/* Before textures load, fall back to a slim line instead of a fat border. */
+.rc-root:not([data-rc-ready]) .rc-bd::after {
+  border-width: calc(1 * var(--rc-px));
+}
+
+/* A tinted backdrop (SetBackdropColor): the bg texture becomes an alpha mask. */
+.rc-bd--tinted::before {
+  background-image: none;
+  -webkit-mask-image: var(--bd-bg);
+  mask-image: var(--bd-bg);
+  -webkit-mask-size: calc(var(--bd-tile) * var(--rc-px));
+  mask-size: calc(var(--bd-tile) * var(--rc-px));
+}
+
+.rc-bd--dialog {
+  --bd-edge-img: var(--rc-backdrop-dialog-edge);
+  --bd-bg: var(--rc-backdrop-dialog-bg);
+  --bd-edge: var(--rc-backdrop-dialog-edge-size, 32);
+  --bd-edge-src: var(--rc-backdrop-dialog-edge-src, 32);
+  --bd-tile: var(--rc-backdrop-dialog-tile, 32);
+  --bd-il: var(--rc-backdrop-dialog-inset-l, 11);
+  --bd-ir: var(--rc-backdrop-dialog-inset-r, 12);
+  --bd-it: var(--rc-backdrop-dialog-inset-t, 12);
+  --bd-ib: var(--rc-backdrop-dialog-inset-b, 11);
+  --bd-color: rgb(0 0 0 / 0.15);
+}
+
+.rc-bd--dark {
+  /* UI-DialogBox-Background-Dark is uniform black at alpha 221/255; a flat fill
+   * is pixel-identical and also covers classic, which lacks the texture. */
+  --bd-bg: none;
+  --bd-color: rgb(0 0 0 / 0.87);
+}
+
+.rc-bd--tooltip,
+.rc-bd--menu {
+  --bd-edge-img: var(--rc-backdrop-tooltip-edge);
+  --bd-bg: var(--rc-backdrop-tooltip-bg);
+  --bd-edge: var(--rc-backdrop-tooltip-edge-size, 16);
+  --bd-edge-src: var(--rc-backdrop-tooltip-edge-src, 16);
+  --bd-tile: var(--rc-backdrop-tooltip-tile, 16);
+  --bd-il: var(--rc-backdrop-tooltip-inset-l, 5);
+  --bd-ir: var(--rc-backdrop-tooltip-inset-r, 5);
+  --bd-it: var(--rc-backdrop-tooltip-inset-t, 5);
+  --bd-ib: var(--rc-backdrop-tooltip-inset-b, 5);
+  --bd-color: var(--rc-tooltip-bg);
+}
+
+.rc-bd--box {
+  --bd-edge-img: var(--rc-backdrop-box-edge);
+  --bd-bg: none;
+  --bd-edge: var(--rc-backdrop-box-edge-size, 16);
+  --bd-edge-src: var(--rc-backdrop-box-edge-src, 16);
+  --bd-il: 5;
+  --bd-ir: 5;
+  --bd-it: 5;
+  --bd-ib: 5;
+  --bd-color: rgb(0 0 0 / 0.25);
+}
+
+.rc-bd--slider {
+  --bd-edge-img: var(--rc-backdrop-slider-edge);
+  --bd-bg: var(--rc-backdrop-slider-bg);
+  --bd-edge: var(--rc-backdrop-slider-edge-size, 8);
+  --bd-edge-src: var(--rc-backdrop-slider-edge-src, 8);
+  --bd-tile: var(--rc-backdrop-slider-tile, 8);
+  --bd-il: var(--rc-backdrop-slider-inset-l, 3);
+  --bd-ir: var(--rc-backdrop-slider-inset-r, 3);
+  --bd-it: var(--rc-backdrop-slider-inset-t, 6);
+  --bd-ib: var(--rc-backdrop-slider-inset-b, 6);
+}
+
+/* ---------------------------------------------------------------------------
+ * Text colors (MUI `color` prop + WoW palettes)
+ * ------------------------------------------------------------------------- */
+.rc-c-primary { color: var(--rc-color-normal); }
+.rc-c-secondary { color: var(--rc-color-highlight); }
+.rc-c-error { color: var(--rc-color-red); }
+.rc-c-success { color: var(--rc-color-green); }
+.rc-c-warning { color: var(--rc-color-orange); }
+.rc-c-info { color: var(--rc-color-blue); }
+.rc-c-disabled { color: var(--rc-color-gray); }
+.rc-c-inherit { color: inherit; }
+.rc-c-poor { color: var(--rc-quality-poor); }
+.rc-c-common { color: var(--rc-quality-common); }
+.rc-c-uncommon { color: var(--rc-quality-uncommon); }
+.rc-c-rare { color: var(--rc-quality-rare); }
+.rc-c-epic { color: var(--rc-quality-epic); }
+.rc-c-legendary { color: var(--rc-quality-legendary); }
+.rc-c-artifact { color: var(--rc-quality-artifact); }
+.rc-c-heirloom { color: var(--rc-quality-heirloom); }
+
+/* Visually hidden, still announced */
+.rc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shared focus treatment: WoW has no focus ring, so borrow the gold glow. */
+.rc-root :where(.rc-focusable):focus-visible {
+  outline: none;
+  box-shadow: var(--rc-focus-ring);
+}

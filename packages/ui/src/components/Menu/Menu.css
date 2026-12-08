@@ -1,0 +1,187 @@
+/*
+ * UIDropDownMenu (framexml/uidropdownmenutemplates.xml)
+ *  - list:   UIDropDownListTemplate > $parentMenuBackdrop (tooltip edge + tooltip bg,
+ *            SetBackdropColor TOOLTIP_DEFAULT_BACKGROUND_COLOR)
+ *  - button: UIDropDownMenuButtonTemplate, 16 high, GameFontHighlightSmallLeft,
+ *            highlight = UI-QuestTitleHighlight (ADD), check = UI-CheckBox-Check 16x16,
+ *            title rows (isTitle) in GameFontNormalSmallLeft, disabled GameFontDisableSmallLeft
+ */
+.rc-menu-positioner {
+  z-index: 1300;
+  outline: none;
+}
+
+.rc-menu-popup,
+.rc-menu-list {
+  min-width: calc(120 * var(--rc-px));
+  max-height: var(--available-height, none);
+  overflow-y: auto;
+  padding: calc(14 * var(--rc-px)) calc(14 * var(--rc-px)) calc(14 * var(--rc-px)) calc(14 * var(--rc-px));
+  outline: none;
+  color: var(--rc-color-highlight);
+  font-family: var(--rc-font-body);
+  font-size: calc(10 * var(--rc-px));
+  text-shadow: var(--rc-shadow);
+  transform-origin: var(--transform-origin);
+  transition: opacity 0.1s ease-out;
+}
+
+/* Floating lists overlap content, so drop the texture's 73% alpha for an almost
+ * opaque fill of the same TOOLTIP_DEFAULT_BACKGROUND_COLOR tint. */
+.rc-menu-popup.rc-bd--tinted::before {
+  -webkit-mask-image: none;
+  mask-image: none;
+  background-color: rgb(9 9 22 / 0.94);
+}
+
+/* Dropdown lists fade like WoW frames rather than scaling */
+.rc-menu-popup[data-starting-style],
+.rc-menu-popup[data-ending-style] {
+  opacity: 0;
+}
+
+/* overflowing lists: keep the 9-slice border fixed, scroll the inner list */
+.rc-menu-popup {
+  overflow: visible;
+}
+.rc-menu-popup > .rc-menu-scroll {
+  max-height: calc(var(--available-height, 100vh) - 28 * var(--rc-px));
+  overflow-y: auto;
+  margin: 0 calc(-4 * var(--rc-px));
+  padding: 0 calc(4 * var(--rc-px));
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 209 0 / 0.5) transparent;
+}
+
+.rc-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--rc-px));
+  min-height: calc(16 * var(--rc-px));
+  padding: 0 calc(6 * var(--rc-px)) 0 calc(16 * var(--rc-px));
+  color: var(--rc-color-highlight);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  /* no isolation: ADD highlights must blend with the frame behind */
+}
+
+/* highlight: UI-QuestTitleHighlight, alphaMode ADD */
+.rc-menu-item::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-4 * var(--rc-px));
+  background-image: var(--rc-button-quest-highlight, linear-gradient(90deg, rgb(255 209 0 / 0.5), transparent));
+  background-size: 100% 100%;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rc-menu-item[data-highlighted]::after,
+.rc-menu-item:where(.rc-menu-item--static):hover::after,
+.rc-menu-item:where(.rc-menu-item--static):focus-visible::after,
+.rc-menu-item[data-popup-open]::after {
+  opacity: 1;
+}
+
+.rc-menu-item[data-disabled],
+.rc-menu-item[aria-disabled="true"] {
+  color: var(--rc-color-gray);
+  cursor: default;
+}
+.rc-menu-item[data-disabled]::after,
+.rc-menu-item[aria-disabled="true"]::after {
+  display: none;
+}
+
+.rc-menu-item--dense {
+  padding-left: calc(6 * var(--rc-px));
+}
+
+/* the 16x16 check column on the left of every UIDropDownMenu button */
+.rc-menu-item__check {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: calc(16 * var(--rc-px));
+  height: calc(16 * var(--rc-px));
+  margin-top: calc(-8 * var(--rc-px));
+  background: var(--rc-checkbox-check, none) center / 100% 100% no-repeat;
+  pointer-events: none;
+  /* hide Base UI's default ✓ glyph */
+  font-size: 0;
+  color: transparent;
+  text-shadow: none;
+}
+.rc-root:not([data-rc-ready]) .rc-menu-item__check::before {
+  content: "✓";
+  color: var(--rc-color-normal);
+}
+
+.rc-menu-item__check--radio {
+  background-image: var(--rc-radio-check, var(--rc-checkbox-check));
+  background-size: 62% 62%;
+}
+
+.rc-menu-item__icon {
+  display: inline-flex;
+  width: calc(16 * var(--rc-px));
+  height: calc(16 * var(--rc-px));
+  margin-right: calc(4 * var(--rc-px));
+  margin-left: calc(-2 * var(--rc-px));
+}
+.rc-menu-item__icon > :is(img, svg) {
+  width: 100%;
+  height: 100%;
+}
+
+.rc-menu-item__text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rc-menu-item__secondary {
+  margin-left: calc(12 * var(--rc-px));
+  color: var(--rc-color-gray);
+}
+
+/* ChatFrameExpandArrow: no recipe yet, so a gold CSS arrow in its place */
+.rc-menu-item__expand {
+  width: calc(8 * var(--rc-px));
+  height: calc(10 * var(--rc-px));
+  margin-left: calc(8 * var(--rc-px));
+  background: var(--rc-color-highlight);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  filter: drop-shadow(0 0 1px #000);
+}
+.rc-menu-item[data-highlighted] .rc-menu-item__expand {
+  background: var(--rc-color-normal);
+}
+
+/* isTitle rows */
+.rc-menu-label {
+  display: flex;
+  align-items: center;
+  min-height: calc(16 * var(--rc-px));
+  padding: 0 calc(6 * var(--rc-px));
+  color: var(--rc-color-normal);
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* UIDropDownMenu has no separator art; WoW uses a blank row. A faint rule reads better on the web. */
+.rc-menu-divider {
+  height: calc(1 * var(--rc-px));
+  margin: calc(5 * var(--rc-px)) 0;
+  border: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 209 0 / 0.4), transparent);
+}
+
+.rc-menu-list--static {
+  display: inline-block;
+}
+

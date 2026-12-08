@@ -1,0 +1,44 @@
+.rc-paper {
+  display: block;
+  position: relative;
+  filter: drop-shadow(0 calc(2 * var(--rc-px)) calc(6 * var(--rc-px)) rgb(0 0 0 / 0.55));
+}
+
+.rc-paper--flat,
+.rc-paper--plain {
+  filter: none;
+}
+
+.rc-paper--dialog,
+.rc-paper--dark {
+  padding: calc(20 * var(--rc-px)) calc(22 * var(--rc-px));
+}
+
+.rc-paper--tooltip {
+  padding: calc(10 * var(--rc-px)) calc(11 * var(--rc-px));
+}
+
+.rc-paper--box {
+  padding: calc(14 * var(--rc-px)) calc(14 * var(--rc-px));
+}
+
+/* Quest-log parchment: the texture is a fixed-size painting, so use a
+ * generated paper look that tiles to any size, with the real art when sized for it. */
+.rc-paper--parchment {
+  padding: calc(18 * var(--rc-px)) calc(20 * var(--rc-px));
+  color: var(--rc-color-parchment-text);
+  text-shadow: none;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgb(255 248 224 / 0.35), transparent 70%),
+    radial-gradient(ellipse at 0% 0%, rgb(120 80 30 / 0.35), transparent 40%),
+    radial-gradient(ellipse at 100% 100%, rgb(120 80 30 / 0.35), transparent 45%),
+    linear-gradient(180deg, #e8d5a6, #d9bf86 60%, #cdb078);
+  border-radius: calc(2 * var(--rc-px));
+  box-shadow:
+    inset 0 0 calc(18 * var(--rc-px)) rgb(90 55 15 / 0.55),
+    0 0 0 calc(1 * var(--rc-px)) rgb(60 40 15 / 0.6);
+}
+
+.rc-paper--no-padding {
+  padding: 0;
+}

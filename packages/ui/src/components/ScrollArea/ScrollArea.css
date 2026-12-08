@@ -1,0 +1,166 @@
+/*
+ * UIPanelScrollBarTemplate (framexml/uipaneltemplates.xml):
+ *   UIPanelScrollUpButtonTemplate / ScrollDownButtonTemplate 18x16 (classic 16x16)
+ *   ThumbTexture UI-ScrollBar-Knob 18x24, texCoords (0.2..0.8, 0.125..0.875)
+ * WoW's knob has a fixed size; here the Base UI thumb is proportional and the
+ * knob art sits centered on it, so dragging still covers the whole range.
+ */
+.rc-scroll-area {
+  --sa-w: 18;
+  --sa-btn-h: 16;
+  position: relative;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+.rc-theme-classic .rc-scroll-area {
+  --sa-w: 16;
+}
+
+.rc-scroll-area__viewport {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  max-height: inherit;
+  overflow: auto;
+  outline: none;
+  overscroll-behavior: contain;
+}
+.rc-scroll-area__viewport:focus-visible {
+  box-shadow: inset var(--rc-focus-ring);
+}
+
+.rc-scroll-area[data-has-overflow-y] > .rc-scroll-area__viewport {
+  padding-right: calc((var(--sa-w) + 6) * var(--rc-px));
+}
+
+.rc-scroll-area__gutter {
+  position: absolute;
+  top: 0;
+  right: calc(2 * var(--rc-px));
+  bottom: 0;
+  width: calc(var(--sa-w) * var(--rc-px));
+  display: none;
+}
+.rc-scroll-area[data-has-overflow-y] > .rc-scroll-area__gutter {
+  display: block;
+}
+
+.rc-scroll-area__button {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(var(--sa-btn-h) * var(--rc-px));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent center / 100% 100% no-repeat;
+  cursor: pointer;
+}
+.rc-scroll-area__button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+}
+.rc-scroll-area__button:hover::after {
+  opacity: 1;
+}
+
+.rc-scroll-area__button--up {
+  top: 0;
+  background-image: var(--rc-button-scroll-up-up);
+}
+.rc-scroll-area__button--up:active {
+  background-image: var(--rc-button-scroll-up-down);
+}
+.rc-scroll-area__button--up::after {
+  background-image: var(--rc-button-scroll-up-highlight);
+}
+.rc-scroll-area:not([data-overflow-y-start]) .rc-scroll-area__button--up {
+  background-image: var(--rc-button-scroll-up-disabled);
+  pointer-events: none;
+}
+
+.rc-scroll-area__button--down {
+  bottom: 0;
+  background-image: var(--rc-button-scroll-down-up);
+}
+.rc-scroll-area__button--down:active {
+  background-image: var(--rc-button-scroll-down-down);
+}
+.rc-scroll-area__button--down::after {
+  background-image: var(--rc-button-scroll-down-highlight);
+}
+.rc-scroll-area:not([data-overflow-y-end]) .rc-scroll-area__button--down {
+  background-image: var(--rc-button-scroll-down-disabled);
+  pointer-events: none;
+}
+
+.rc-root:not([data-rc-ready]) .rc-scroll-area__button {
+  background: #222;
+  border: calc(1 * var(--rc-px)) solid #8a6d1d;
+}
+
+/* the track between the buttons */
+.rc-scroll-area__track {
+  position: absolute;
+  top: calc(var(--sa-btn-h) * var(--rc-px));
+  bottom: calc(var(--sa-btn-h) * var(--rc-px));
+  left: calc(2 * var(--rc-px));
+  right: calc(2 * var(--rc-px));
+  display: flex;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.45);
+  box-shadow: inset 0 0 0 calc(1 * var(--rc-px)) rgb(90 90 90 / 0.35);
+  touch-action: none;
+  user-select: none;
+}
+.rc-scroll-area--no-buttons .rc-scroll-area__track {
+  top: 0;
+  bottom: 0;
+}
+
+.rc-scroll-area__thumb {
+  position: relative;
+  width: 100%;
+  height: var(--scroll-area-thumb-height);
+  cursor: grab;
+}
+.rc-scroll-area__thumb::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--sa-w) * var(--rc-px));
+  height: calc(min(24, var(--sa-w) * 1.333) * var(--rc-px));
+  translate: -50% -50%;
+  background: var(--rc-button-scroll-knob, linear-gradient(#777, #333)) center / 100% 100% no-repeat;
+}
+.rc-scroll-area__thumb:active {
+  cursor: grabbing;
+}
+
+/* horizontal: track + knob only */
+.rc-scroll-area__track--h {
+  top: auto;
+  left: 0;
+  right: calc((var(--sa-w) + 4) * var(--rc-px));
+  bottom: 0;
+  height: calc(10 * var(--rc-px));
+  align-items: center;
+}
+.rc-scroll-area__track--h .rc-scroll-area__thumb {
+  width: var(--scroll-area-thumb-width);
+  height: 100%;
+}
+.rc-scroll-area__track--h .rc-scroll-area__thumb::before {
+  width: calc(16 * var(--rc-px));
+  height: calc(12 * var(--rc-px));
+  transform: rotate(90deg);
+}
+.rc-scroll-area:has(> .rc-scroll-area__track--h) > .rc-scroll-area__viewport {
+  padding-bottom: calc(14 * var(--rc-px));
+}
